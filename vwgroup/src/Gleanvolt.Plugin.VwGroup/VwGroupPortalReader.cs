@@ -23,8 +23,12 @@ namespace Gleanvolt.Plugin.VwGroup;
 /// portal with nothing to give — each becomes an unsuccessful reading carrying its kind, because the
 /// kinds are what the page turns into different advice. Only a genuine bug escapes.</para>
 /// </summary>
+/// <param name="transport">
+/// The HTTP transport, so a test can drive a check against a stubbed portal. Null builds the real one, with a fresh
+/// cookie jar per read; a supplied one is the caller's to dispose.
+/// </param>
 public sealed class VwGroupPortalReader(
-    VwGroupPortalOptions options, ILogger<VwGroupPortalReader>? logger = null)
+    VwGroupPortalOptions options, ILogger<VwGroupPortalReader>? logger = null, HttpMessageHandler? transport = null)
 {
     private readonly ILogger _logger = logger ?? (ILogger)NullLogger.Instance;
 
@@ -47,8 +51,8 @@ public sealed class VwGroupPortalReader(
                 words: Say.Of(nameof(PageText.ClientNeeds)).Format(DescribeWhatIsMissingWords()));
         }
 
-        using var handler = VwGroupSignIn.CreateHandler(new CookieContainer());
-        using var http = new HttpClient(handler);
+        using var handler = transport is null ? VwGroupSignIn.CreateHandler(new CookieContainer()) : null;
+        using var http = new HttpClient(handler ?? transport!, disposeHandler: false);
 
         var client = new VwGroupPortalClient(http, options, logger: _logger);
 

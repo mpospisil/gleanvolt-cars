@@ -40,4 +40,30 @@
   <data name="KeptAs" xml:space="preserve"><value>Kept as {0}. Never logged and never shown back.</value></data>
   <data name="Protection0600" xml:space="preserve"><value>a file in {0}, readable only by the plugin's user (0600)</value></data>
   <data name="ProtectionDpapi" xml:space="preserve"><value>a file in {0}, encrypted for this Windows user (DPAPI)</value></data>
+  <data name="CheckHeading" xml:space="preserve"><value>Check now</value></data>
+  <data name="CheckNote" xml:space="preserve"><value>Check now signs in once with a fresh session and reads what the portal delivered. It leaves the feed's own session and its schedule alone, so it works while the feed is waiting for you.</value></data>
+  <data name="CheckNow" xml:space="preserve"><value>Check now</value></data>
+  <data name="Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="CheckAnswered" xml:space="preserve"><value>The portal answered; the car reported at {0}.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>The check produced no reading: {0}</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="DiagnosticsIntro" xml:space="preserve"><value>What the portal delivered and how much of it this plugin understands. This answers "why is that field a dash": open it when a figure is missing; otherwise you can ignore it.</value></data>
+  <data name="TheDelivery" xml:space="preserve"><value>The delivery</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Vehicle</value></data>
+  <data name="Snapshots" xml:space="preserve"><value>Snapshots</value></data>
+  <data name="TargetSoc" xml:space="preserve"><value>Target SOC</value></data>
+  <data name="Odometer" xml:space="preserve"><value>Odometer</value></data>
+  <data name="OdometerNote" xml:space="preserve"><value>The odometer and the target SOC are delivered, but Gleanvolt doesn't use them (gleanvolt#101).</value></data>
+  <data name="FieldsRecognised_One" xml:space="preserve"><value>{0} field this plugin recognised</value></data>
+  <data name="FieldsRecognised_Few" xml:space="preserve"><value>{0} fields this plugin recognised</value></data>
+  <data name="FieldsRecognised_Other" xml:space="preserve"><value>{0} fields this plugin recognised</value></data>
+  <data name="FieldMoments" xml:space="preserve"><value>Each with the time the car reported it. A read merges several deliveries, so two figures here can be hours apart — without the times, a coarse reading and a stale one are easy to confuse.</value></data>
+  <data name="Empty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="NothingInVocabulary" xml:space="preserve"><value>None of the fields in the bundle is in the vocabulary, so these are names to add, not a car reporting empty values.</value></data>
+  <data name="NeverBecameReading" xml:space="preserve"><value>What the bundle held that was not turned into a reading</value></data>
+  <data name="FieldsUnread_One" xml:space="preserve"><value>{0} field nothing here reads</value></data>
+  <data name="FieldsUnread_Few" xml:space="preserve"><value>{0} fields nothing here reads</value></data>
+  <data name="FieldsUnread_Other" xml:space="preserve"><value>{0} fields nothing here reads</value></data>
+  <data name="UnmappedNote" xml:space="preserve"><value>If a value is missing, its real name is probably in this list. The portal's vocabulary was written from VW's data dictionary, not from your car, so this is expected on a first run and is not a fault. The fix is to add the right names to VwGroupFieldNames; pasting this list into an issue is enough for someone else to do it.</value></data>
+  <data name="AllRecognised" xml:space="preserve"><value>Every field in the bundle was recognised.</value></data>
 </root>

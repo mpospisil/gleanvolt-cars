@@ -3,10 +3,12 @@
 @inject VwGroupCar Car
 @inject VwGroupAccount Account
 @inject Gleanvolt.Providers.Client.IProviderSecretStore Files
+@inject VwGroupCheck Check
+@inject TimeProvider Time
 
 @*
     The plugin's page, shown in Gleanvolt's Car page: the shared frame (the status, Gleanvolt's car, the last reading),
-    then the portal account. Opening it sends nothing to the portal.
+    then the portal account and Check now. Opening it sends nothing to the portal.
 *@
 
 <CarFrame>
@@ -77,6 +79,32 @@
 
             <p class="muted">@Say.Of(nameof(PageText.KeptAs)).Format(Protection)</p>
         </section>
+
+        <section>
+            <h2>@PageText.CheckHeading</h2>
+
+            <p class="muted">@PageText.CheckNote</p>
+
+            <div class="actions">
+                <button type="button" id="check-now" class="secondary" disabled="@(Check.Running || !Account.IsComplete)" @onclick="CheckAsync">
+                    @(Check.Running ? PageText.Checking : PageText.CheckNow)
+                </button>
+            </div>
+
+            @if (Check.Last is { } last)
+            {
+                @if (last.Succeeded && last.State is { } state)
+                {
+                    <p class="ok" id="check-answered">@Say.Of(nameof(PageText.CheckAnswered)).Format(Clock(state.CapturedAt))</p>
+                }
+                else
+                {
+                    <p class="error" id="check-failed">@Say.Of(nameof(PageText.CheckFailed)).Format(last.MessageWords?.ToString() ?? last.Message)</p>
+                }
+            }
+
+            <Diagnostics Reading="Check.Last" Zone="Time.LocalTimeZone" />
+        </section>
     </Settings>
 </CarFrame>
 
@@ -99,12 +127,14 @@
         _vin = Account.Vin ?? string.Empty;
         Car.Changed += Refresh;
         Account.Changed += Refresh;
+        Check.Changed += Refresh;
     }
 
     public void Dispose()
     {
         Car.Changed -= Refresh;
         Account.Changed -= Refresh;
+        Check.Changed -= Refresh;
     }
 
     private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
@@ -115,6 +145,11 @@
         _password = string.Empty;
         _vin = Account.Vin ?? string.Empty;
     }
+
+    private Task CheckAsync() => Check.RunAsync(CancellationToken.None);
+
+    private string Clock(DateTimeOffset at) =>
+        TimeZoneInfo.ConvertTime(at, Time.LocalTimeZone).ToString("HH:mm", CultureInfo.InvariantCulture);
 
     private Words Protection => Say.Of(Files.IsEncrypted ? nameof(PageText.ProtectionDpapi) : nameof(PageText.Protection0600)).Format(Files.Directory);
 

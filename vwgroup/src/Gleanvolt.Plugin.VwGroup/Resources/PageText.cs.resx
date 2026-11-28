@@ -40,4 +40,30 @@
   <data name="KeptAs" xml:space="preserve"><value>Uloženo jako {0}. Nikdy se nezapisuje do logu ani znovu nezobrazuje.</value></data>
   <data name="Protection0600" xml:space="preserve"><value>soubor v {0}, čitelný jen pro uživatele pluginu (0600)</value></data>
   <data name="ProtectionDpapi" xml:space="preserve"><value>soubor v {0}, šifrovaný pro tohoto uživatele Windows (DPAPI)</value></data>
+  <data name="CheckHeading" xml:space="preserve"><value>Kontrola</value></data>
+  <data name="CheckNote" xml:space="preserve"><value>Kontrola se jednou přihlásí s novou relací a přečte, co portál dodal. Relace ani plán čtení samotného zdroje se nemění, takže funguje i tehdy, když zdroj čeká na vás.</value></data>
+  <data name="CheckNow" xml:space="preserve"><value>Zkontrolovat teď</value></data>
+  <data name="Checking" xml:space="preserve"><value>Kontroluji…</value></data>
+  <data name="CheckAnswered" xml:space="preserve"><value>Portál odpověděl; auto hlásilo v {0}.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>Kontrola nevrátila žádný údaj: {0}</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Diagnostika</value></data>
+  <data name="DiagnosticsIntro" xml:space="preserve"><value>Co portál dodal a kolika polím z toho tento plugin rozumí. Tady najdete odpověď na otázku „proč je u toho pole pomlčka“. Otevřete to, když nějaký údaj chybí; jinak to můžete ignorovat.</value></data>
+  <data name="TheDelivery" xml:space="preserve"><value>Dodávka</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Vozidlo</value></data>
+  <data name="Snapshots" xml:space="preserve"><value>Snímky</value></data>
+  <data name="TargetSoc" xml:space="preserve"><value>Cílové SOC</value></data>
+  <data name="Odometer" xml:space="preserve"><value>Tachometr</value></data>
+  <data name="OdometerNote" xml:space="preserve"><value>Stav tachometru a cílové SOC se přenáší, ale Gleanvolt je nepoužívá (gleanvolt#101).</value></data>
+  <data name="FieldsRecognised_One" xml:space="preserve"><value>{0} pole, které tento plugin rozpoznal</value></data>
+  <data name="FieldsRecognised_Few" xml:space="preserve"><value>{0} pole, která tento plugin rozpoznal</value></data>
+  <data name="FieldsRecognised_Other" xml:space="preserve"><value>{0} polí, která tento plugin rozpoznal</value></data>
+  <data name="FieldMoments" xml:space="preserve"><value>U každého údaje je okamžik, kdy ho nahlásilo auto. Čtení slučuje několik dodávek, takže dva údaje se mohou lišit o hodiny. Bez tohoto času by šlo snadno zaměnit hrubý údaj za zastaralý.</value></data>
+  <data name="Empty" xml:space="preserve"><value>(prázdné)</value></data>
+  <data name="NothingInVocabulary" xml:space="preserve"><value>Žádné pole v balíku není ve slovníku — jde tedy o názvy, které je potřeba doplnit, ne o auto, které hlásí prázdné hodnoty.</value></data>
+  <data name="NeverBecameReading" xml:space="preserve"><value>Co balík obsahoval, ale nepřevedlo se na údaj</value></data>
+  <data name="FieldsUnread_One" xml:space="preserve"><value>{0} pole, které tu nic nepoužívá</value></data>
+  <data name="FieldsUnread_Few" xml:space="preserve"><value>{0} pole, která tu nic nepoužívá</value></data>
+  <data name="FieldsUnread_Other" xml:space="preserve"><value>{0} polí, která tu nic nepoužívá</value></data>
+  <data name="UnmappedNote" xml:space="preserve"><value>Pokud nějaká hodnota chybí, její skutečný název je nejspíš v tomto seznamu. Slovník portálu vznikl podle datového slovníku VW, ne podle vašeho auta, takže při prvním spuštění je to běžné a nejde o chybu. Řešením je doplnit správné názvy do VwGroupFieldNames; stačí vložit tento seznam do issue a může to udělat někdo jiný.</value></data>
+  <data name="AllRecognised" xml:space="preserve"><value>Všechna pole v balíku byla rozpoznána.</value></data>
 </root>
