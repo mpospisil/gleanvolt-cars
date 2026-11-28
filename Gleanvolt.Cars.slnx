@@ -1,0 +1,11 @@
+<Solution>
+  <!-- Every car at once, for CI. Each car also has a solution of its own in its folder. -->
+  <Folder Name="/sample/">
+    <Project Path="sample/src/Gleanvolt.Plugin.Sample/Gleanvolt.Plugin.Sample.csproj" />
+    <Project Path="sample/tests/Gleanvolt.Plugin.Sample.Tests/Gleanvolt.Plugin.Sample.Tests.csproj" />
+  </Folder>
+  <Folder Name="/volkswagen/">
+    <Project Path="volkswagen/src/Gleanvolt.Plugin.Volkswagen/Gleanvolt.Plugin.Volkswagen.csproj" />
+    <Project Path="volkswagen/tests/Gleanvolt.Plugin.Volkswagen.Tests/Gleanvolt.Plugin.Volkswagen.Tests.csproj" />
+  </Folder>
+</Solution>
