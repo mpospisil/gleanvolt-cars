@@ -57,6 +57,7 @@ enter the code Volkswagen emails.
 | `Urls` | `http://localhost:8095` | Where the page listens. In the image, `http://0.0.0.0:8095` |
 | `Gleanvolt:PageUrl` | `Urls`, with `0.0.0.0` read as `localhost` | The page's address **as the owner's browser reaches it**, when the plugin is on another machine than Gleanvolt |
 | `Gleanvolt:FrameAncestors` | Gleanvolt's origin, any name on its port once paired | Who may show the page in a frame |
+| `Volkswagen:Username`, `Volkswagen:Vin` | | The VW ID and the car's VIN until an account is saved on the page, which then wins. Gleanvolt's compose fills them from the built-in feed's `VW_WEBSITE_USERNAME` and `VW_WEBSITE_VIN`. The password is never configuration |
 | `Volkswagen:DataDirectory`, or `DataDirectory` | `data` (the image: `/data`) | Where the account and the session are kept |
 | `Volkswagen:PollInterval` | `00:05:00` | How often to read while Gleanvolt has a charging session open, or the car says it is charging |
 | `Volkswagen:IdlePollInterval` | `00:15:00` | How often to read otherwise |

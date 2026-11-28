@@ -1,5 +1,6 @@
 using Gleanvolt.Providers.Client;
 using System.Text.Json;
+using Microsoft.Extensions.Configuration;
 
 namespace Gleanvolt.Plugin.Volkswagen;
 
@@ -20,8 +21,12 @@ public sealed record VolkswagenAccount(string Username, string Password, string 
     public override string ToString() => $"{Username} ({Vin})";
 }
 
-/// <summary>Keeps the account in the data directory, through the SDK's secret store (#416).</summary>
-public sealed class AccountStore(IProviderSecretStore files)
+/// <summary>
+/// Keeps the account in the data directory, through the SDK's secret store (#416). Until one is saved, the username
+/// and the VIN come from <c>Volkswagen:Username</c> and <c>Volkswagen:Vin</c> (gleanvolt#476: what Gleanvolt's compose
+/// hands over from the built-in's settings); a saved account wins. The password never comes from configuration.
+/// </summary>
+public sealed class AccountStore(IProviderSecretStore files, IConfiguration? configuration = null)
 {
     private const string FileName = "account.json";
 
@@ -64,6 +69,16 @@ public sealed class AccountStore(IProviderSecretStore files)
 
     private VolkswagenAccount Load()
     {
+        var saved = Saved();
+        return saved with
+        {
+            Username = string.IsNullOrWhiteSpace(saved.Username) ? Configured("Username") : saved.Username,
+            Vin = string.IsNullOrWhiteSpace(saved.Vin) ? Configured("Vin").ToUpperInvariant() : saved.Vin,
+        };
+    }
+
+    private VolkswagenAccount Saved()
+    {
         try
         {
             return files.Read(FileName) is { } json
@@ -75,4 +90,6 @@ public sealed class AccountStore(IProviderSecretStore files)
             return VolkswagenAccount.Empty;
         }
     }
+
+    private string Configured(string key) => configuration?[$"Volkswagen:{key}"]?.Trim() ?? string.Empty;
 }
