@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Gleanvolt.Plugin.Skoda/Gleanvolt.Plugin.Skoda.csproj" />
+  <Project Path="tests/Gleanvolt.Plugin.Skoda.Tests/Gleanvolt.Plugin.Skoda.Tests.csproj" />
+</Solution>
