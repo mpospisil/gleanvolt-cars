@@ -302,4 +302,69 @@ public sealed class SkodaCarTests : IDisposable
         await car.ReadAsync(null, CancellationToken.None);
         Assert.EndsWith("/vehicles/TMBJB9NY5RF000001?include=charging", _api.Requests[^1].Url, StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// A refusal is the key's it was refused with: a key saved while that request was on its way is not blocked by it,
+    /// and is tried next.
+    /// </summary>
+    [Fact]
+    public async Task A_key_saved_while_the_old_keys_refusal_is_on_its_way_is_not_blocked()
+    {
+        PasteKey();
+        _api.Answer = _ =>
+        {
+            PasteKey("sk-live-new");
+            return Json(HttpStatusCode.Unauthorized, "problem-api-key-expired.json");
+        };
+
+        await _car.ReadAsync(null, CancellationToken.None);
+
+        Assert.False(_car.IsBlocked);
+
+        // The next read after the car layer's own 30 s between reads, which this plugin doesn't hold back further.
+        _api.Answer = _ => Json(HttpStatusCode.OK, "charging.json");
+        _clock.Advance(TimeSpan.FromSeconds(31));
+        Assert.Equal(71, (await _car.ReadAsync(null, CancellationToken.None))?.SocPercent);
+        Assert.Equal("sk-live-new", _api.Requests[^1].Key);
+    }
+
+    /// <summary>Inside the minute after a failed request an ask is answered with the last reading, and nobody is told the feed works.</summary>
+    [Fact]
+    public async Task An_ask_within_the_minute_after_a_failure_keeps_the_failure()
+    {
+        PasteKey();
+        await _car.ReadAsync(null, CancellationToken.None);
+        _api.Answer = _ => throw new HttpRequestException("name resolution failed");
+        _clock.Advance(TimeSpan.FromMinutes(2));
+        await _car.ReadAsync(null, CancellationToken.None);
+
+        _clock.Advance(TimeSpan.FromSeconds(40));
+        await _car.ReadAsync(null, CancellationToken.None);
+
+        Assert.False(_car.Status!.Healthy);
+        Assert.Equal(ProviderStatusCodes.Unreachable, _car.Status.Code);
+        Assert.Equal(2, _api.Requests.Count);
+    }
+
+    /// <summary>Review focus 2, on the page's own path: a key pasted within the minute of the refusal is tried at once.</summary>
+    [Fact]
+    public async Task A_key_pasted_after_a_refusal_is_tried_at_once()
+    {
+        PasteKey();
+        await _car.ReadAsync(null, CancellationToken.None);
+        _api.Answer = _ => Json(HttpStatusCode.Unauthorized, "problem-api-key-expired.json");
+        _clock.Advance(TimeSpan.FromMinutes(15));
+        await _car.ReadAsync(null, CancellationToken.None);
+        Assert.True(_car.IsBlocked);
+
+        _api.Answer = request => Json(HttpStatusCode.OK, request.RequestUri!.Query.Contains("info", StringComparison.Ordinal) ? "info.json" : "charging.json", Now.AddMonths(6));
+        _clock.Advance(TimeSpan.FromSeconds(10));
+        var key = new SkodaKey(_store, _client, Settings(Vin), NullLogger<SkodaKey>.Instance);
+        Assert.True((await key.SubmitAsync("sk-live-new")).SignedIn);
+
+        Assert.False(_car.IsBlocked);
+        Assert.Equal(71, (await _car.ReadAsync(null, CancellationToken.None))?.SocPercent);
+        Assert.EndsWith("?include=charging", _api.Requests[^1].Url, StringComparison.Ordinal);
+        Assert.Equal("sk-live-new", _api.Requests[^1].Key);
+    }
 }

@@ -133,12 +133,17 @@ public sealed class SkodaCar : PluginCar
             return null;
         }
 
-        if (_lastRequestAt is { } last && now - last < MinimumSpacing && LastReading is { } recent)
+        if (_lastRequestAt is { } last && now - last < MinimumSpacing)
         {
-            return recent;
+            // The clock and an ask in the same minute share one request. Null, not the last reading: the car layer
+            // answers with that anyway, and the status the last request left stands.
+            return null;
         }
 
         _lastRequestAt = now;
+
+        // Which key this request is made with: a refusal blocks that key, not one the owner saves meanwhile.
+        var version = _keys.Version;
         var response = await _client.GetVehicleAsync(key.Key, vin, "charging", cancellationToken).ConfigureAwait(false);
 
         switch (response.Outcome)
@@ -150,6 +155,13 @@ public sealed class SkodaCar : PluginCar
                 or SkodaApiOutcome.KeyUnknown
                 or SkodaApiOutcome.KeyNotAuthorized
                 or SkodaApiOutcome.VehicleNotFound:
+                if (_keys.Version != version)
+                {
+                    // A new key arrived while the old one was being refused: try the new one, not block it.
+                    _lastRequestAt = null;
+                    return null;
+                }
+
                 var why = SkodaKey.ForFeed(response.Outcome, vin);
                 Block(why, ProviderStatusCodes.Refused);
                 _logger.LogWarning(
@@ -224,8 +236,10 @@ public sealed class SkodaCar : PluginCar
         }
         else if (IsBlocked)
         {
+            // The owner's fix is tried at once, not after the minute the refused request started.
             _notBefore = null;
             _consecutiveFailures = 0;
+            _lastRequestAt = null;
             Resume();
         }
     }
