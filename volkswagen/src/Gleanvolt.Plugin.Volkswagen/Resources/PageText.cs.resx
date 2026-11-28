@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SignInHeading" xml:space="preserve"><value>Přihlášení k volkswagen.de</value></data>
+  <data name="SignInIntro" xml:space="preserve"><value>Při prvním přihlášení vám Volkswagen vždy pošle e-mailem jednorázový kód. Po jeho zadání si Volkswagen tento prohlížeč pamatuje, takže restart pluginu by další kód potřebovat neměl. Pokud Volkswagen kód vyžádá znovu, plugin přestane údaje z auta načítat, dokud se tady nepřihlásíte. Nikdy se nepřihlašuje sám podle hodin, protože právě tak se účet zablokuje.</value></data>
+  <data name="CodeLabel" xml:space="preserve"><value>Kód z e-mailu</value></data>
+  <data name="SubmitCode" xml:space="preserve"><value>Odeslat kód</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Přihlásit se</value></data>
+  <data name="Forget" xml:space="preserve"><value>Zapomenout relaci</value></data>
+  <data name="SessionSaved" xml:space="preserve"><value>Přihlášená relace je uložená.</value></data>
+  <data name="NoSession" xml:space="preserve"><value>Žádná relace není uložená.</value></data>
+  <data name="KeptAs" xml:space="preserve"><value>Uloženo jako {0}.</value></data>
+  <data name="AccountHeading" xml:space="preserve"><value>Účet</value></data>
+  <data name="VwId" xml:space="preserve"><value>VW ID (e-mail)</value></data>
+  <data name="Password" xml:space="preserve"><value>Heslo</value></data>
+  <data name="Vin" xml:space="preserve"><value>VIN</value></data>
+  <data name="PasswordSaved" xml:space="preserve"><value>Uloženo. Nechte prázdné, pokud ho nechcete měnit.</value></data>
+  <data name="SaveAccount" xml:space="preserve"><value>Uložit účet</value></data>
+  <data name="AccountNotSaved" xml:space="preserve"><value>Účet se nepodařilo uložit: do datového adresáře nelze zapisovat.</value></data>
+  <data name="AccountSavedSignIn" xml:space="preserve"><value>Uloženo. Klikněte na Přihlásit se.</value></data>
+  <data name="AccountIncomplete" xml:space="preserve"><value>Uloženo. Je potřeba VW ID, heslo i VIN.</value></data>
+  <data name="AccountWarning" xml:space="preserve"><value>Heslo i relace jsou přístupem k vašemu účtu Volkswagen, kterým lze auto také odemknout a zjistit, kde je. Ukládají se do datového adresáře pluginu, nikdy se nezapisují do logu a už se tady znovu nezobrazí.</value></data>
+  <data name="SignInNotConfigured" xml:space="preserve"><value>Zadejte VW ID, heslo a VIN a uložte je.</value></data>
+  <data name="SignInEnterCode" xml:space="preserve"><value>Zadejte kód z e-mailu.</value></data>
+  <data name="SignInSignedIn" xml:space="preserve"><value>Přihlášeno. Volkswagen si tento prohlížeč pamatuje, takže restart by další kód potřebovat neměl.</value></data>
+  <data name="SignInCodeEmailed" xml:space="preserve"><value>Volkswagen vám poslal e-mailem jednorázový kód. Zadejte ho níže.</value></data>
+  <data name="SignInCodeRefused" xml:space="preserve"><value>Kód nebyl přijat. Zkontrolujte nejnovější e-mail (starší kód nefunguje) a zkuste to znovu. Výzva je pořád otevřená, takže není potřeba začínat znovu.</value></data>
+  <data name="SignInConsent" xml:space="preserve"><value>Volkswagen zobrazuje obrazovku se souhlasem nebo podmínkami. Otevřete volkswagen.de v prohlížeči, potvrďte ji tam a pak se tady přihlaste znovu.</value></data>
+  <data name="SignInCredentials" xml:space="preserve"><value>VW ID nebo heslo nebylo přijato. Zkontrolujte je výše.</value></data>
+  <data name="SignInNoChallenge" xml:space="preserve"><value>Žádná výzva ke kódu není otevřená, takže kód nebyl nikam odeslán. Klikněte na Přihlásit se a začněte novou. Pokud Volkswagen nový kód nepošle, klikněte nejdřív na Zapomenout relaci a pak na Přihlásit se: tím se zahodí výzva, která zbyla z dřívějšího pokusu.</value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>Přihlášení se nedokončilo. Pokud se to opakuje, počkejte pár minut a nezkoušejte to hned znovu: opakované přihlašování u skutečného poskytovatele identity může účet zablokovat.</value></data>
+  <data name="AccountChanged" xml:space="preserve"><value>Účet se změnil.</value></data>
+  <data name="Unreachable" xml:space="preserve"><value>volkswagen.de nebyl dostupný ({0}).</value></data>
+  <data name="WantsCode" xml:space="preserve"><value>volkswagen.de vyžaduje jednorázový kód.</value></data>
+  <data name="NoReading" xml:space="preserve"><value>volkswagen.de neodpověděl s údaji o autě.</value></data>
+  <data name="Forgotten" xml:space="preserve"><value>Relaci jste zapomněli.</value></data>
+  <data name="ResumesAfterSignIn" xml:space="preserve"><value>Načítání se obnoví, jakmile se přihlásíte na stránce pluginu. Nabíjení to neovlivní.</value></data>
+  <data name="NotSetUp" xml:space="preserve"><value>Účet Volkswagen ještě není zadaný. Zadejte ho na stránce pluginu, na stránce Auto v Gleanvoltu.</value></data>
+  <data name="ProtectionDpapi" xml:space="preserve"><value>soubory v {0}, šifrované pro tohoto uživatele Windows (DPAPI)</value></data>
+  <data name="Protection0600" xml:space="preserve"><value>soubory v {0}, čitelné jen pro uživatele pluginu (0600)</value></data>
+</root>

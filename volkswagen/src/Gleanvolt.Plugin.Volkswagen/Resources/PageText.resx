@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SignInHeading" xml:space="preserve"><value>Sign in to volkswagen.de</value></data>
+  <data name="SignInIntro" xml:space="preserve"><value>A cold sign-in always makes Volkswagen email a one-time code. Once you have entered it, this browser is remembered, so a restart of the plugin should not need another. If Volkswagen asks for a code again, the plugin stops reading the car until you sign in here; it never signs in by itself on a clock, which is how an account gets locked.</value></data>
+  <data name="CodeLabel" xml:space="preserve"><value>The code from the email</value></data>
+  <data name="SubmitCode" xml:space="preserve"><value>Submit the code</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Forget" xml:space="preserve"><value>Forget the session</value></data>
+  <data name="SessionSaved" xml:space="preserve"><value>A signed-in session is saved.</value></data>
+  <data name="NoSession" xml:space="preserve"><value>No session is saved.</value></data>
+  <data name="KeptAs" xml:space="preserve"><value>Kept as {0}.</value></data>
+  <data name="AccountHeading" xml:space="preserve"><value>The account</value></data>
+  <data name="VwId" xml:space="preserve"><value>VW ID (email)</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Vin" xml:space="preserve"><value>VIN</value></data>
+  <data name="PasswordSaved" xml:space="preserve"><value>Saved. Leave empty to keep it.</value></data>
+  <data name="SaveAccount" xml:space="preserve"><value>Save the account</value></data>
+  <data name="AccountNotSaved" xml:space="preserve"><value>The account could not be saved: the data directory is not writable.</value></data>
+  <data name="AccountSavedSignIn" xml:space="preserve"><value>Saved. Press Sign in.</value></data>
+  <data name="AccountIncomplete" xml:space="preserve"><value>Saved. The VW ID, the password and the VIN are all needed.</value></data>
+  <data name="AccountWarning" xml:space="preserve"><value>The password and the session are passwords to your Volkswagen account, which also unlocks and locates the car. They are kept in the plugin's data directory, never logged and never shown here again.</value></data>
+  <data name="SignInNotConfigured" xml:space="preserve"><value>Enter the VW ID, the password and the VIN, and save.</value></data>
+  <data name="SignInEnterCode" xml:space="preserve"><value>Enter the code from the email.</value></data>
+  <data name="SignInSignedIn" xml:space="preserve"><value>Signed in. This browser is remembered, so a restart should not need another code.</value></data>
+  <data name="SignInCodeEmailed" xml:space="preserve"><value>Volkswagen has emailed a one-time code. Enter it below.</value></data>
+  <data name="SignInCodeRefused" xml:space="preserve"><value>That code was not accepted. Check the newest email (an earlier one will not work) and try again. The challenge is still open, so this does not need starting over.</value></data>
+  <data name="SignInConsent" xml:space="preserve"><value>Volkswagen is showing a consent or terms screen. Open volkswagen.de in a browser, clear it there, then sign in here again.</value></data>
+  <data name="SignInCredentials" xml:space="preserve"><value>The VW ID or the password was not accepted. Check them above.</value></data>
+  <data name="SignInNoChallenge" xml:space="preserve"><value>There is no code challenge open, so that code was not sent anywhere. Press Sign in to start one. If Volkswagen does not email a new code, press Forget the session first and then Sign in: that discards a challenge left over from an earlier attempt.</value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>The sign-in did not complete. If this repeats, wait a few minutes rather than retrying: a replayed login at a real identity provider risks locking the account.</value></data>
+  <data name="AccountChanged" xml:space="preserve"><value>The account changed.</value></data>
+  <data name="Unreachable" xml:space="preserve"><value>volkswagen.de was unreachable ({0}).</value></data>
+  <data name="WantsCode" xml:space="preserve"><value>volkswagen.de wants a one-time code.</value></data>
+  <data name="NoReading" xml:space="preserve"><value>volkswagen.de did not answer with a reading.</value></data>
+  <data name="Forgotten" xml:space="preserve"><value>You forgot the session.</value></data>
+  <data name="ResumesAfterSignIn" xml:space="preserve"><value>Reading resumes once you have signed in on the plugin's page. The charge is unaffected.</value></data>
+  <data name="NotSetUp" xml:space="preserve"><value>The Volkswagen account is not entered yet. Enter it on the plugin's page, on Gleanvolt's Car page.</value></data>
+  <data name="ProtectionDpapi" xml:space="preserve"><value>files in {0}, encrypted for this Windows user (DPAPI)</value></data>
+  <data name="Protection0600" xml:space="preserve"><value>files in {0}, readable only by the plugin's user (0600)</value></data>
+</root>

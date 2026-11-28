@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The volkswagen.de car feed as a Gleanvolt car plugin: the plugin that began as a copy of Gleanvolt's built-in
+    Vehicle:Website feed (gleanvolt#410), on the car layer (gleanvolt#474). It reads the car through the VW ID account,
+    with the sign-in and the emailed one-time code on its own page.
+  -->
+  <PropertyGroup>
+    <UserSecretsId>gleanvolt-plugin-volkswagen</UserSecretsId>
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <!-- The car plugin host, from nuget.org: everything but the read. -->
+  <ItemGroup>
+    <PackageReference Include="Gleanvolt.Cars.Hosting" Version="$(GleanvoltSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gleanvolt.Plugin.Volkswagen.Tests" />
+  </ItemGroup>
+
+</Project>

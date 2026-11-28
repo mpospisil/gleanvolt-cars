@@ -1,0 +1,144 @@
+@page "/"
+@implements IDisposable
+@inject AccountStore Account
+@inject VwWebsiteSignIn SignIn
+@inject VolkswagenCar Car
+@inject VwWebsiteSessionStore Session
+
+@*
+    The plugin's page (#410), shown in Gleanvolt's Car page: the shared frame (the status, Gleanvolt's car, the last
+    reading), then the sign-in with the emailed code in the same four states as Gleanvolt's built-in volkswagen.de
+    sign-in, and the account. Opening it never starts a sign-in: only the buttons reach VW.
+*@
+
+<CarFrame>
+    <Settings>
+        <section>
+            <h2>@PageText.SignInHeading</h2>
+
+            <p class="muted">@PageText.SignInIntro</p>
+
+            @if (SignIn.State is { Message: { } message } state)
+            {
+                <p id="signin-state" class="@(state.Step == SignInStep.Failed ? "error" : state.Step == SignInStep.SignedIn ? "ok" : null)">@message</p>
+            }
+
+            @if (SignIn.State.Step == SignInStep.CodeRequired)
+            {
+                <label for="code">@PageText.CodeLabel</label>
+                <input id="code" autocomplete="one-time-code" inputmode="numeric" @bind="_code" @bind:event="oninput" />
+                <div class="actions">
+                    <button type="button" id="code-submit" disabled="@_busy" @onclick="SubmitCodeAsync">@PageText.SubmitCode</button>
+                </div>
+            }
+
+            <div class="actions">
+                <button type="button" id="signin" class="@(SignIn.State.Step == SignInStep.CodeRequired ? "secondary" : null)"
+                        disabled="@(_busy || !Account.Current.IsComplete)" @onclick="SignInAsync">@PageText.SignIn</button>
+                <button type="button" id="forget" class="secondary" disabled="@_busy" @onclick="Forget">@PageText.Forget</button>
+            </div>
+
+            <p class="muted">@(Session.Exists ? PageText.SessionSaved : PageText.NoSession) @Say.Of(nameof(PageText.KeptAs)).Format(Session.Protection)</p>
+        </section>
+
+        <section>
+            <h2>@PageText.AccountHeading</h2>
+
+            <label for="username">@PageText.VwId</label>
+            <input id="username" type="email" autocomplete="username" @bind="_username" />
+
+            <label for="password">@PageText.Password</label>
+            <input id="password" type="password" autocomplete="current-password" @bind="_password"
+                   placeholder="@(string.IsNullOrEmpty(Account.Current.Password) ? null : PageText.PasswordSaved)" />
+
+            <label for="vin">@PageText.Vin</label>
+            <input id="vin" autocomplete="off" @bind="_vin" />
+
+            <div class="actions">
+                <button type="button" id="account-save" class="secondary" disabled="@_busy" @onclick="SaveAccount">@PageText.SaveAccount</button>
+            </div>
+
+            @if (_accountMessage is { } saved)
+            {
+                <p id="account-message" class="@(_accountFailed ? "error" : "muted")">@saved</p>
+            }
+
+            <p class="muted">@PageText.AccountWarning</p>
+        </section>
+    </Settings>
+</CarFrame>
+
+@code {
+    private string _username = string.Empty;
+    private string _password = string.Empty;
+    private string _vin = string.Empty;
+    private string _code = string.Empty;
+    private string? _accountMessage;
+    private bool _accountFailed;
+    private bool _busy;
+
+    protected override void OnInitialized()
+    {
+        _username = Account.Current.Username;
+        _vin = Account.Current.Vin;
+        Car.Changed += Refresh;
+    }
+
+    public void Dispose() => Car.Changed -= Refresh;
+
+    // The viewer's culture, for the renders an event from another thread asks for.
+    private readonly ViewerCulture _viewer = new();
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    private void SaveAccount()
+    {
+        _accountFailed = !Account.Save(_username, _password, _vin);
+        _password = string.Empty;
+        _accountMessage = _accountFailed
+            ? PageText.AccountNotSaved
+            : Account.Current.IsComplete ? PageText.AccountSavedSignIn : PageText.AccountIncomplete;
+    }
+
+    private async Task SignInAsync()
+    {
+        _busy = true;
+
+        try
+        {
+            if (await SignIn.SignInAsync() is { Step: SignInStep.SignedIn })
+            {
+                // Signed in: back on the clock, starting with a read now.
+                Car.Resume();
+            }
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task SubmitCodeAsync()
+    {
+        _busy = true;
+
+        try
+        {
+            if (await SignIn.SubmitAsync(_code) is { Step: SignInStep.SignedIn })
+            {
+                _code = string.Empty;
+                Car.Resume();
+            }
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private void Forget()
+    {
+        SignIn.SignOut();
+        Car.Stop(Say.Of(nameof(PageText.Forgotten)));
+    }
+}
