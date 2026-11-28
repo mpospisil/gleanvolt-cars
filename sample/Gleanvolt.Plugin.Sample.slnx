@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Gleanvolt.Plugin.Sample/Gleanvolt.Plugin.Sample.csproj" />
+  <Project Path="tests/Gleanvolt.Plugin.Sample.Tests/Gleanvolt.Plugin.Sample.Tests.csproj" />
+</Solution>

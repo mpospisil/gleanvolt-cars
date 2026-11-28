@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    A pretend car as a Gleanvolt car plugin: the template for a new one. It shows each part of the car layer once: a
+    read (FetchAsync), a block until the owner acts on the page, a page on the shared CarFrame with a section of its own.
+  -->
+  <PropertyGroup>
+    <UserSecretsId>gleanvolt-plugin-sample</UserSecretsId>
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <!-- The car plugin host, from nuget.org: everything but the read. -->
+  <ItemGroup>
+    <PackageReference Include="Gleanvolt.Cars.Hosting" Version="$(GleanvoltSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gleanvolt.Plugin.Sample.Tests" />
+  </ItemGroup>
+
+</Project>

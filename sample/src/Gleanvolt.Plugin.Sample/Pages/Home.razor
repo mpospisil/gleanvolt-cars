@@ -1,0 +1,52 @@
+@page "/"
+@implements IDisposable
+@inject SimulatedCar Car
+
+@*
+    The sample's page: the shared frame, a line on what the pretend car does, and a section of its own for the
+    pretend account, where a real plugin has its sign-in.
+*@
+
+<CarFrame>
+    <ChildContent>
+        <p class="muted" id="pretend">@PageText.Pretend</p>
+    </ChildContent>
+    <Settings>
+        <section>
+            <h2>@PageText.AccountHeading</h2>
+            <p class="muted">@PageText.AccountIntro</p>
+
+            @if (Car.Account is { } account && !Car.IsBlocked)
+            {
+                <p id="signed-in">@string.Format(CultureInfo.CurrentCulture, PageText.SignedInAs, account)</p>
+                <p><button type="button" id="expire" @onclick="Car.Expire">@PageText.Expire</button></p>
+            }
+            else
+            {
+                <form @onsubmit="SignIn" @formname="sign-in">
+                    <label>@PageText.Account <input id="account" @bind="_account" autocomplete="username" /></label>
+                    <button type="submit" id="sign-in">@PageText.SignIn</button>
+                </form>
+            }
+        </section>
+    </Settings>
+</CarFrame>
+
+@code {
+    private string _account = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        _account = Car.Account ?? string.Empty;
+        Car.Changed += Refresh;
+    }
+
+    public void Dispose() => Car.Changed -= Refresh;
+
+    // The viewer's culture, for the renders an event from another thread asks for.
+    private readonly ViewerCulture _viewer = new();
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    private void SignIn() => Car.SignIn(_account);
+}

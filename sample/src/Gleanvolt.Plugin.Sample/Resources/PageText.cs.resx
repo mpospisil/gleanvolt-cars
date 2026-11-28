@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NotSetUp" xml:space="preserve"><value>Zatím bez účtu: zadejte ho na této stránce.</value></data>
+  <data name="Expired" xml:space="preserve"><value>Smyšlené přihlášení vypršelo. Přihlaste se znovu na této stránce; čtení pak pokračuje.</value></data>
+  <data name="AccountHeading" xml:space="preserve"><value>Smyšlený účet</value></data>
+  <data name="AccountIntro" xml:space="preserve"><value>Skutečný plugin auta se zde přihlašuje ke službě výrobce. Tento vzor si jen pamatuje jméno, ve svém datovém adresáři.</value></data>
+  <data name="Account" xml:space="preserve"><value>Účet</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Přihlásit</value></data>
+  <data name="Expire" xml:space="preserve"><value>Nechat přihlášení vypršet</value></data>
+  <data name="SignedInAs" xml:space="preserve"><value>Přihlášeno jako {0}.</value></data>
+  <data name="Pretend" xml:space="preserve"><value>Smyšlené auto: připojené a nabíjí se, 40 % při spuštění vzoru, o bod každé 3 minuty, až do 80 %.</value></data>
+</root>
