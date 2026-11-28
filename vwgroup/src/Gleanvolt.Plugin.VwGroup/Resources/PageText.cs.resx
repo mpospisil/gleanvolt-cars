@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="MissingBrand" xml:space="preserve"><value>značka (jedna z {0}) nebo vlastní ID klienta</value></data>
+  <data name="UnknownBrand" xml:space="preserve"><value>známá značka — „{0}“ není jedna z {1}; pokud vaše chybí, nastavte vlastní ID klienta</value></data>
+  <data name="MissingVwId" xml:space="preserve"><value>VW ID</value></data>
+  <data name="MissingPassword" xml:space="preserve"><value>heslo</value></data>
+  <data name="ClientNeeds" xml:space="preserve"><value>Klientovi portálu chybí {0}.</value></data>
+</root>
