@@ -4,4 +4,40 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SignInAskForKey" xml:space="preserve"><value>Vytvořte pro toto auto klíč API v aplikaci MySkoda a vložte ho sem.</value></data>
+  <data name="SignInPasteKey" xml:space="preserve"><value>Vložte klíč API z aplikace MySkoda.</value></data>
+  <data name="SignInSignedOut" xml:space="preserve"><value>Odhlášeno: klíč byl z pluginu smazán, ale u Škody platí, dokud ho nezrušíte v aplikaci MySkoda. Pro nové přihlášení sem vložte klíč.</value></data>
+  <data name="SignInValidUntil" xml:space="preserve"><value>Klíč platí do {0}{1}</value></data>
+  <data name="SignInValidUntilUnsaved" xml:space="preserve"><value>Klíč platí do {0}{1}. Nepodařilo se ho uložit do datového adresáře pluginu, takže po restartu ho bude potřeba zadat znovu.</value></data>
+  <data name="SignInAccepted" xml:space="preserve"><value>Klíč přijat{0}</value></data>
+  <data name="SignInAcceptedUnsaved" xml:space="preserve"><value>Klíč přijat{0}. Nepodařilo se ho uložit do datového adresáře pluginu, takže po restartu ho bude potřeba zadat znovu.</value></data>
+  <data name="KeyExpired" xml:space="preserve"><value>Tento klíč vypršel — vytvořte v aplikaci nový.</value></data>
+  <data name="KeyUnknown" xml:space="preserve"><value>Škoda tento klíč nerozpoznala.</value></data>
+  <data name="KeyNotAuthorized" xml:space="preserve"><value>Tento klíč neplatí pro VIN {0}; při vytváření klíče vyberte i toto auto.</value></data>
+  <data name="VehicleNotFound" xml:space="preserve"><value>Škoda nemá auto s VIN {0} — zkontrolujte VIN na stránce pluginu.</value></data>
+  <data name="NoAnswer" xml:space="preserve"><value>Škoda neodpověděla; nic se neuložilo — zkuste to později znovu.</value></data>
+  <data name="FeedKeyExpired" xml:space="preserve"><value>Klíč API Škody vypršel — vytvořte v aplikaci nový a vložte ho na stránce pluginu.</value></data>
+  <data name="FeedKeyUnknown" xml:space="preserve"><value>Škoda už uložený klíč API nerozpoznává — vložte nový na stránce pluginu.</value></data>
+  <data name="FeedKeyNotAuthorized" xml:space="preserve"><value>Uložený klíč API Škody neplatí pro VIN {0} — vytvořte klíč, který zahrnuje toto auto, a vložte ho na stránce pluginu.</value></data>
+  <data name="NoKey" xml:space="preserve"><value>Zatím chybí klíč API MyŠkoda — vložte ho na stránce pluginu.</value></data>
+  <data name="KeyExpiresSoon" xml:space="preserve"><value>Klíč API Škody vyprší {0} — vytvořte nový v aplikaci MySkoda a vložte ho sem.</value></data>
+  <data name="QuotaUsedUp" xml:space="preserve"><value>Limit požadavků na Škodu pro tuto hodinu je vyčerpán; další bude možný v {0}. Platí poslední údaj.</value></data>
+  <data name="QuotaAskingAgain" xml:space="preserve"><value>Hodinový limit požadavků Škody je vyčerpán; další dotaz v {0}. Platí poslední údaj.</value></data>
+  <data name="CarDeclining" xml:space="preserve"><value>Požadavky odmítá samo auto — obvykle kvůli slabé 12V baterii nebo hlubokému spánku, ne kvůli Gleanvoltu nebo klíči. Další dotaz v {0}. Platí poslední údaj.</value></data>
+  <data name="FeedNoAnswer" xml:space="preserve"><value>Škoda neodpověděla ({0}); platí poslední údaj.</value></data>
+  <data name="Unusable" xml:space="preserve"><value>Škoda odpověděla, ale {0}. Platí poslední údaj.</value></data>
+  <data name="Intro" xml:space="preserve"><value>Živý zdroj údajů o této Škodě, čtený mezi nabíjeními i během nich. Škoda místo hesla používá klíč API: vytvoříte ho v aplikaci MySkoda pro toto auto a jednou ho sem vložíte. Klíč se ověří u Škody, uloží se jen v datovém adresáři pluginu a už se nikdy nezobrazí.</value></data>
+  <data name="NoVin" xml:space="preserve"><value>Zatím chybí VIN — zadejte VIN auta na stránce pluginu.</value></data>
+  <data name="KeyHeading" xml:space="preserve"><value>Klíč API</value></data>
+  <data name="KeyLabel" xml:space="preserve"><value>Klíč API z aplikace MySkoda</value></data>
+  <data name="Check" xml:space="preserve"><value>Ověřit a uložit</value></data>
+  <data name="Forget" xml:space="preserve"><value>Zapomenout klíč</value></data>
+  <data name="CarHeading" xml:space="preserve"><value>Auto</value></data>
+  <data name="Vin" xml:space="preserve"><value>VIN</value></data>
+  <data name="SaveVin" xml:space="preserve"><value>Uložit VIN</value></data>
+  <data name="VinSaved" xml:space="preserve"><value>Uloženo.</value></data>
+  <data name="Quota" xml:space="preserve"><value>Z {0} požadavků na Škodu za hodinu zbývá {1}; hodina se obnoví v {2}. Spotřebuje je i ověření klíče a Načíst teď.</value></data>
+  <data name="KeptAs" xml:space="preserve"><value>Uloženo jako {0}.</value></data>
+  <data name="ProtectionDpapi" xml:space="preserve"><value>soubor v {0}, šifrovaný pro tohoto uživatele Windows (DPAPI)</value></data>
+  <data name="Protection0600" xml:space="preserve"><value>soubor v {0}, čitelný jen pro uživatele pluginu (0600)</value></data>
 </root>
