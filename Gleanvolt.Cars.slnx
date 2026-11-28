@@ -4,6 +4,10 @@
     <Project Path="sample/src/Gleanvolt.Plugin.Sample/Gleanvolt.Plugin.Sample.csproj" />
     <Project Path="sample/tests/Gleanvolt.Plugin.Sample.Tests/Gleanvolt.Plugin.Sample.Tests.csproj" />
   </Folder>
+  <Folder Name="/skoda/">
+    <Project Path="skoda/src/Gleanvolt.Plugin.Skoda/Gleanvolt.Plugin.Skoda.csproj" />
+    <Project Path="skoda/tests/Gleanvolt.Plugin.Skoda.Tests/Gleanvolt.Plugin.Skoda.Tests.csproj" />
+  </Folder>
   <Folder Name="/volkswagen/">
     <Project Path="volkswagen/src/Gleanvolt.Plugin.Volkswagen/Gleanvolt.Plugin.Volkswagen.csproj" />
     <Project Path="volkswagen/tests/Gleanvolt.Plugin.Volkswagen.Tests/Gleanvolt.Plugin.Volkswagen.Tests.csproj" />

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The MyŠkoda Public API as a Gleanvolt car plugin: a port of Gleanvolt's built-in Vehicle:Skoda feed (gleanvolt#193)
+    on the car layer (gleanvolt#475). It reads a Škoda with an API key the owner creates in the MySkoda app.
+  -->
+  <PropertyGroup>
+    <UserSecretsId>gleanvolt-plugin-skoda</UserSecretsId>
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <!-- The car plugin host, from nuget.org: everything but the read. -->
+  <ItemGroup>
+    <PackageReference Include="Gleanvolt.Cars.Hosting" Version="$(GleanvoltSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gleanvolt.Plugin.Skoda.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,105 @@
+@page "/"
+@implements IDisposable
+@inject SkodaCar Car
+@inject SkodaKey Key
+@inject SkodaApiKeyStore Store
+@inject SkodaApiClient Client
+@inject PluginSettings Settings
+@inject TimeProvider Time
+
+@*
+    The plugin's page, shown in Gleanvolt's Car page: the shared frame (the status, Gleanvolt's car, the last reading),
+    then the API key and the car's VIN. Opening it sends nothing to Škoda: only Check and save does, once.
+*@
+
+<CarFrame>
+    <ChildContent>
+        @if (Car.KeyExpiringSoon is { } warning)
+        {
+            <p class="error" id="key-expiring">@warning</p>
+        }
+        @if (Client.Quota is { ResetsAt: { } resets } quota)
+        {
+            <p class="muted" id="quota">@Say.Of(nameof(PageText.Quota)).Format(quota.Limit ?? 20, quota.Remaining, Clock(resets))</p>
+        }
+    </ChildContent>
+    <Settings>
+        <section>
+            <h2>@PageText.KeyHeading</h2>
+
+            <p class="muted">@PageText.Intro</p>
+
+            <p id="key-state" class="@(Key.State.SignedIn ? "ok" : null)">@Key.State.Message</p>
+
+            <label for="key">@PageText.KeyLabel</label>
+            <input id="key" type="password" autocomplete="off" @bind="_key" />
+            <div class="actions">
+                <button type="button" id="key-check" disabled="@(_busy || !Key.IsConfigured)" @onclick="CheckAsync">@PageText.Check</button>
+                <button type="button" id="key-forget" class="secondary" disabled="@(_busy || Store.Current is null)" @onclick="Key.SignOut">@PageText.Forget</button>
+            </div>
+
+            <p class="muted">@Say.Of(nameof(PageText.KeptAs)).Format(Protection)</p>
+        </section>
+
+        <section>
+            <h2>@PageText.CarHeading</h2>
+
+            <label for="vin">@PageText.Vin</label>
+            <input id="vin" autocomplete="off" @bind="_vin" />
+            <div class="actions">
+                <button type="button" id="vin-save" class="secondary" @onclick="SaveVin">@PageText.SaveVin</button>
+            </div>
+
+            @if (_vinSaved)
+            {
+                <p class="muted" id="vin-saved">@PageText.VinSaved</p>
+            }
+        </section>
+    </Settings>
+</CarFrame>
+
+@code {
+    private string _key = string.Empty;
+    private string _vin = string.Empty;
+    private bool _busy;
+    private bool _vinSaved;
+
+    protected override void OnInitialized()
+    {
+        _vin = Settings.Get("vin").Current ?? string.Empty;
+        Car.Changed += Refresh;
+    }
+
+    public void Dispose() => Car.Changed -= Refresh;
+
+    // The viewer's culture, for the renders an event from another thread asks for.
+    private readonly ViewerCulture _viewer = new();
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    private async Task CheckAsync()
+    {
+        _busy = true;
+
+        try
+        {
+            await Key.SubmitAsync(_key);
+            _key = string.Empty;
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private void SaveVin()
+    {
+        Settings.Get("vin").Save(_vin.Trim().ToUpperInvariant());
+        _vinSaved = true;
+    }
+
+    private Words Protection => Say.Of(Store.IsEncrypted ? nameof(PageText.ProtectionDpapi) : nameof(PageText.Protection0600)).Format(Store.Directory);
+
+    private string Clock(DateTimeOffset at) =>
+        TimeZoneInfo.ConvertTime(at, Time.LocalTimeZone).ToString("HH:mm", CultureInfo.InvariantCulture);
+}
