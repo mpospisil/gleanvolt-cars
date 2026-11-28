@@ -373,6 +373,71 @@ public sealed class VwGroupCarTests : IDisposable
     }
 
     [Fact]
+    public async Task A_password_saved_while_the_old_one_is_being_refused_is_not_blocked()
+    {
+        // The owner corrects the password while the read with the wrong one is on its way: that read's refusal
+        // belongs to the old account, not to the one just saved.
+        var account = NewAccount(password: "wrong");
+        var car = NewCar(account);
+        _portal.Intercept = request =>
+        {
+            if (request.RequestUri!.AbsolutePath.EndsWith("/login/authenticate", StringComparison.Ordinal) && !account.Options.Password.Equals(FakePortal.Password, StringComparison.Ordinal))
+            {
+                account.Save("owner@example.com", brand: null, "brand-client-id", vin: null, FakePortal.Password);
+            }
+
+            return null;
+        };
+
+        await car.ReadAsync(null, CancellationToken.None);
+
+        Assert.False(car.IsBlocked);
+        Assert.NotEqual(ProviderStatusCodes.Refused, car.Status?.Code);
+        Assert.NotNull(await car.ReadAsync(null, CancellationToken.None));
+        Assert.True(car.Status!.Healthy);
+    }
+
+    [Fact]
+    public async Task A_reading_of_the_old_account_finishing_after_a_save_is_not_published()
+    {
+        // A new VIN saved while a read of the old car is on its way: that reading is not this car's.
+        var account = NewAccount();
+        var car = NewCar(account);
+        var saved = false;
+        _portal.Intercept = request =>
+        {
+            if (!saved && request.RequestUri!.AbsolutePath.EndsWith("/download", StringComparison.Ordinal))
+            {
+                saved = true;
+                account.Save("owner@example.com", brand: null, "brand-client-id", "WVWZZZE2ZMP099999", password: null);
+            }
+
+            return null;
+        };
+
+        Assert.Null(await car.ReadAsync(null, CancellationToken.None));
+        Assert.Null(car.LastReading);
+        Assert.Null(car.TargetSocPercent);
+    }
+
+    [Fact]
+    public async Task A_saved_account_is_tried_at_once_when_the_feed_is_not_blocked()
+    {
+        // In backoff after an outage, the owner saves the account: the poller is woken now, not in an hour.
+        _portal.Intercept = PortalDown();
+        var account = NewAccount();
+        var car = NewCar(account);
+        await car.ReadAsync(null, CancellationToken.None);
+        await ReadLaterAsync(car);
+        Assert.Equal(TimeSpan.FromMinutes(30), car.NextDelay);
+
+        account.Save("owner@example.com", brand: null, "brand-client-id", FakePortal.Vin, password: null);
+
+        Assert.Null(car.LastReadAt);
+        Assert.Equal(VwGroupCar.Interval, car.NextDelay);
+    }
+
+    [Fact]
     public void TheAccountComesFromConfigurationAndThePageWins()
     {
         var account = NewAccount(new Dictionary<string, string?>

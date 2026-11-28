@@ -46,6 +46,10 @@ public sealed class VwGroupCar : PluginCar, IDisposable
     private DateTimeOffset? _sessionStartedAt;
     private int _sessions;
     private int _consecutiveFailures;
+
+    // Which account the client was built for: a save raises it, and a read that finishes under an older one reports
+    // nothing, since its answer (a reading, a refusal) belongs to the account it was made with.
+    private int _generation;
     private TimeSpan _nextDelay = Interval;
 
     /// <param name="transport">
@@ -89,9 +93,15 @@ public sealed class VwGroupCar : PluginCar, IDisposable
             return null;
         }
 
+        var (client, generation) = Client();
+
         try
         {
-            var result = await Client().GetVehicleStateAsync(cancellationToken).ConfigureAwait(false);
+            var result = await client.GetVehicleStateAsync(cancellationToken).ConfigureAwait(false);
+            if (generation != Volatile.Read(ref _generation))
+            {
+                return null;
+            }
 
             _consecutiveFailures = 0;
             _nextDelay = Interval;
@@ -111,7 +121,11 @@ public sealed class VwGroupCar : PluginCar, IDisposable
         }
         catch (VwGroupPortalException failure)
         {
-            Record(failure);
+            if (generation == Volatile.Read(ref _generation))
+            {
+                Record(failure);
+            }
+
             return null;
         }
     }
@@ -173,7 +187,7 @@ public sealed class VwGroupCar : PluginCar, IDisposable
     private void BlockForTheAccount() =>
         Block(Say.Of(nameof(PageText.AccountNeeds)).Format(_account.Options.DescribeWhatIsMissingWords()), ProviderStatusCodes.NotSetUp);
 
-    // The owner saved the account or forgot the password: a new session with what is saved now, and the clock back.
+    // The owner saved the account or forgot the password: a new session with what is saved now, tried at once.
     private void OnAccountChanged()
     {
         DropClient();
@@ -184,8 +198,9 @@ public sealed class VwGroupCar : PluginCar, IDisposable
         {
             BlockForTheAccount();
         }
-        else if (IsBlocked)
+        else
         {
+            // Blocked or not: a read on its way belongs to the old account, and the poller may be asleep for an hour.
             Resume();
         }
     }
@@ -198,20 +213,20 @@ public sealed class VwGroupCar : PluginCar, IDisposable
     }
 
     // The one client, built on first use and kept: the cookie jar is the session.
-    private VwGroupPortalClient Client()
+    private (VwGroupPortalClient Client, int Generation) Client()
     {
         lock (_clientGate)
         {
             if (_client is not null)
             {
-                return _client;
+                return (_client, _generation);
             }
 
             _handler = _transport ?? VwGroupSignIn.CreateHandler(new CookieContainer());
             _http = new HttpClient(_handler, disposeHandler: false);
             _client = new VwGroupPortalClient(_http, _account.Options, logger: _logger);
             _client.SignedIn += OnSignedIn;
-            return _client;
+            return (_client, _generation);
         }
     }
 
@@ -239,6 +254,7 @@ public sealed class VwGroupCar : PluginCar, IDisposable
     {
         lock (_clientGate)
         {
+            _generation++;
             if (_client is not null)
             {
                 _client.SignedIn -= OnSignedIn;
