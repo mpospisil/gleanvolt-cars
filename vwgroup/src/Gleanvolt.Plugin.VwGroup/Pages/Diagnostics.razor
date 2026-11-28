@@ -1,0 +1,160 @@
+@*
+    What a Check now read found, as Gleanvolt's Car page showed it for its built-in feed (gleanvolt#178, #227): the
+    delivery, the fields matched with what each said, what the bundle held that never became a reading, and the field
+    names nothing knows. Collapsed when the read worked; open when it didn't, because a bundle in which nothing matched
+    is a failure whose field list IS the diagnosis.
+*@
+
+@if (Reading is not null && HasContent)
+{
+    <details class="diagnostics" id="diagnostics" open="@(!Reading.Succeeded)">
+        <summary>@PageText.Diagnostics</summary>
+
+        <p class="muted">@PageText.DiagnosticsIntro</p>
+
+        @if (Reading is { SnapshotCount: > 0 })
+        {
+            <h3>@PageText.TheDelivery</h3>
+
+            <dl class="facts">
+                <dt>@PageText.Vehicle</dt>
+                <dd>@Reading.Vehicle</dd>
+
+                <dt>@PageText.Snapshots</dt>
+                <dd>
+                    @Reading.SnapshotCount
+                    @if (Reading.OldestSnapshot is { } oldest && Reading.NewestSnapshot is { } newest)
+                    {
+                        <span class="muted"> (@Span(oldest, newest))</span>
+                    }
+                </dd>
+
+                <dt>@PageText.TargetSoc</dt>
+                <dd>@(Reading.TargetSocPercent is { } target ? target.ToString("0", CultureInfo.InvariantCulture) + " %" : "—")</dd>
+
+                <dt>@PageText.Odometer</dt>
+                <dd>@(Reading.OdometerMetres is { } metres ? (metres / 1000).ToString("#,0", CultureInfo.CurrentCulture) + " km" : "—")</dd>
+            </dl>
+
+            <p class="muted">@PageText.OdometerNote</p>
+        }
+
+        @if (Reading.Matched.Count > 0)
+        {
+            <h3>@Plural(Reading.Matched.Count, nameof(PageText.FieldsRecognised_One), nameof(PageText.FieldsRecognised_Few), nameof(PageText.FieldsRecognised_Other))</h3>
+
+            <p class="muted">@PageText.FieldMoments</p>
+
+            <ul id="matched">
+                @foreach (var (field, reading) in Reading.Matched.OrderByDescending(entry => entry.Value.At))
+                {
+                    <li>
+                        <code>@Breakable(field)</code>:
+                        @if (string.IsNullOrWhiteSpace(reading.Value))
+                        {
+                            <span class="muted">@PageText.Empty</span>
+                        }
+                        else
+                        {
+                            <code>@Breakable($"\"{reading.Value}\"")</code>
+                        }
+                        <span class="muted">@Moment(reading.At)</span>
+                    </li>
+                }
+            </ul>
+        }
+        else if (Reading.Succeeded || Reading.Unmapped.Count > 0)
+        {
+            <p class="muted">@PageText.NothingInVocabulary</p>
+        }
+
+        @if (Reading.Notes.Count > 0)
+        {
+            <h3>@PageText.NeverBecameReading</h3>
+
+            @foreach (var note in Reading.Notes)
+            {
+                <p class="muted">@note</p>
+            }
+
+            @if (Reading.Dropped.Count > 0)
+            {
+                <ul>
+                    @foreach (var field in Reading.Dropped)
+                    {
+                        <li><code>@field</code></li>
+                    }
+                </ul>
+            }
+        }
+
+        @if (Reading.Unmapped.Count > 0)
+        {
+            <h3>@Plural(Reading.Unmapped.Count, nameof(PageText.FieldsUnread_One), nameof(PageText.FieldsUnread_Few), nameof(PageText.FieldsUnread_Other))</h3>
+
+            <p class="muted">@PageText.UnmappedNote</p>
+
+            <ul id="unmapped">
+                @foreach (var field in Reading.Unmapped)
+                {
+                    <li><code>@field</code></li>
+                }
+            </ul>
+        }
+        else if (Reading.Succeeded)
+        {
+            <p class="muted">@PageText.AllRecognised</p>
+        }
+    </details>
+}
+
+@code {
+    /// <summary>The check this describes, or null before one has been made.</summary>
+    [Parameter]
+    public VehiclePortalReading? Reading { get; set; }
+
+    /// <summary>The viewer's clock, for the times a field was reported.</summary>
+    [Parameter]
+    public TimeZoneInfo Zone { get; set; } = TimeZoneInfo.Local;
+
+    // Measured on content, never on success: nothing to show is a reason for no lid rather than an empty one.
+    private bool HasContent =>
+        Reading is { SnapshotCount: > 0 }
+        || Reading?.Matched.Count > 0
+        || Reading?.Unmapped.Count > 0
+        || Reading?.Notes.Count > 0;
+
+    // English has one and many; Czech one, two to four, and five or more.
+    private static Words Plural(int count, string one, string few, string other) =>
+        Say.Of(count == 1 ? one : count is >= 2 and <= 4 ? few : other).Format(count);
+
+    private string Moment(DateTimeOffset at) =>
+        TimeZoneInfo.ConvertTime(at, Zone).ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+
+    private string Span(DateTimeOffset oldest, DateTimeOffset newest)
+    {
+        var from = TimeZoneInfo.ConvertTime(oldest, Zone);
+        var to = TimeZoneInfo.ConvertTime(newest, Zone);
+        var format = from.Date == to.Date ? "HH:mm" : "yyyy-MM-dd HH:mm";
+        return $"{from.ToString(format, CultureInfo.InvariantCulture)} – {to.ToString(format, CultureInfo.InvariantCulture)}";
+    }
+
+    // A portal field name with break opportunities after its separators; every character HTML-encoded on the way,
+    // since these strings come from the portal and this is the one place the page emits markup rather than text.
+    private static MarkupString Breakable(string text)
+    {
+        var builder = new System.Text.StringBuilder(text.Length + 32);
+
+        foreach (var character in text)
+        {
+            builder.Append(System.Net.WebUtility.HtmlEncode(character.ToString()));
+
+            if (character is '.' or '_')
+            {
+                builder.Append("<wbr>");
+            }
+        }
+
+        return (MarkupString)builder.ToString();
+    }
+}

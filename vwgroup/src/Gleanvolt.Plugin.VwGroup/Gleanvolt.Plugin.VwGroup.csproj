@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The VW Group EU Data Act portal as a Gleanvolt car plugin: a port of Gleanvolt's built-in Vehicle:DataAct feed
+    on the car layer (gleanvolt#475). It reads a Volkswagen Group car (Cupra, Škoda, Audi and the rest) through the
+    portal the Data Act obliges the Group to run, with the owner's VW ID.
+  -->
+  <PropertyGroup>
+    <UserSecretsId>gleanvolt-plugin-vwgroup</UserSecretsId>
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <!-- The car plugin host, from nuget.org: everything but the read. -->
+  <ItemGroup>
+    <PackageReference Include="Gleanvolt.Cars.Hosting" Version="$(GleanvoltSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gleanvolt.Plugin.VwGroup.Tests" />
+  </ItemGroup>
+
+</Project>

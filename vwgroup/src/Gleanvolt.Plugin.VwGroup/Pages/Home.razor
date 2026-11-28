@@ -1,0 +1,158 @@
+@page "/"
+@implements IDisposable
+@inject VwGroupCar Car
+@inject VwGroupAccount Account
+@inject Gleanvolt.Providers.Client.IProviderSecretStore Files
+@inject VwGroupCheck Check
+@inject TimeProvider Time
+
+@*
+    The plugin's page, shown in Gleanvolt's Car page: the shared frame (the status, Gleanvolt's car, the last reading),
+    then the portal account and Check now. Opening it sends nothing to the portal.
+*@
+
+<CarFrame>
+    <ChildContent>
+        <p class="muted" id="session">
+            @if (Car.SessionAge is { } age)
+            {
+                @Say.Of(nameof(PageText.SessionAge)).Format(Duration(age), Car.Sessions)
+            }
+            else
+            {
+                @PageText.NoSession
+            }
+        </p>
+        @if (Car.IsBlocked && Account.IsComplete)
+        {
+            <div class="actions">
+                <button type="button" id="try-again" @onclick="Car.Resume">@PageText.TryAgain</button>
+            </div>
+            <p class="muted">@PageText.TryAgainNote</p>
+        }
+    </ChildContent>
+    <Settings>
+        <section>
+            <h2>@PageText.AccountHeading</h2>
+
+            <p class="muted">@PageText.Intro</p>
+
+            <label for="username">@PageText.VwId</label>
+            <input id="username" type="email" autocomplete="off" @bind="_username" />
+
+            <label for="password">@PageText.Password</label>
+            <input id="password" type="password" autocomplete="off" @bind="_password" />
+            @if (Account.HasPassword)
+            {
+                <p class="muted" id="password-kept">@PageText.PasswordKept</p>
+            }
+
+            <label for="brand">@PageText.Brand</label>
+            <select id="brand" @bind="_brand">
+                <option value="">—</option>
+                @foreach (var brand in VwGroupBrands.Catalog)
+                {
+                    <option value="@brand.Name">@brand.Label</option>
+                }
+            </select>
+
+            <label for="vin">@PageText.Vin</label>
+            <input id="vin" autocomplete="off" @bind="_vin" />
+            <p class="muted">@PageText.VinHint</p>
+
+            <details>
+                <summary>@PageText.SignInIdChanged</summary>
+                <p class="muted">@PageText.SignInIdChangedNote</p>
+                <label for="client-id">@PageText.ClientId</label>
+                <input id="client-id" autocomplete="off" placeholder="…@@apps_vw-dilab_com" @bind="_clientId" />
+            </details>
+
+            <div class="actions">
+                <button type="button" id="account-save" @onclick="Save">@PageText.Save</button>
+                <button type="button" id="password-forget" class="secondary" disabled="@(!Account.HasPassword)" @onclick="Account.ForgetPassword">@PageText.Forget</button>
+            </div>
+
+            @if (_saved is { } saved)
+            {
+                <p class="@(saved ? "muted" : "error")" id="account-saved">@(saved ? PageText.Saved : PageText.NotSaved)</p>
+            }
+
+            <p class="muted">@Say.Of(nameof(PageText.KeptAs)).Format(Protection)</p>
+        </section>
+
+        <section>
+            <h2>@PageText.CheckHeading</h2>
+
+            <p class="muted">@PageText.CheckNote</p>
+
+            <div class="actions">
+                <button type="button" id="check-now" class="secondary" disabled="@(Check.Running || !Account.IsComplete)" @onclick="CheckAsync">
+                    @(Check.Running ? PageText.Checking : PageText.CheckNow)
+                </button>
+            </div>
+
+            @if (Check.Last is { } last)
+            {
+                @if (last.Succeeded && last.State is { } state)
+                {
+                    <p class="ok" id="check-answered">@Say.Of(nameof(PageText.CheckAnswered)).Format(Clock(state.CapturedAt))</p>
+                }
+                else
+                {
+                    <p class="error" id="check-failed">@Say.Of(nameof(PageText.CheckFailed)).Format(last.MessageWords?.ToString() ?? last.Message)</p>
+                }
+            }
+
+            <Diagnostics Reading="Check.Last" Zone="Time.LocalTimeZone" />
+        </section>
+    </Settings>
+</CarFrame>
+
+@code {
+    private string _username = string.Empty;
+    private string _password = string.Empty;
+    private string _brand = string.Empty;
+    private string _clientId = string.Empty;
+    private string _vin = string.Empty;
+    private bool? _saved;
+
+    // The viewer's culture, for the renders an event from another thread asks for.
+    private readonly ViewerCulture _viewer = new();
+
+    protected override void OnInitialized()
+    {
+        _username = Account.Username ?? string.Empty;
+        _brand = Account.Brand ?? string.Empty;
+        _clientId = Account.ClientId ?? string.Empty;
+        _vin = Account.Vin ?? string.Empty;
+        Car.Changed += Refresh;
+        Account.Changed += Refresh;
+        Check.Changed += Refresh;
+    }
+
+    public void Dispose()
+    {
+        Car.Changed -= Refresh;
+        Account.Changed -= Refresh;
+        Check.Changed -= Refresh;
+    }
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    private void Save()
+    {
+        _saved = Account.Save(_username, _brand, _clientId, _vin, _password);
+        _password = string.Empty;
+        _vin = Account.Vin ?? string.Empty;
+    }
+
+    private Task CheckAsync() => Check.RunAsync(CancellationToken.None);
+
+    private string Clock(DateTimeOffset at) =>
+        TimeZoneInfo.ConvertTime(at, Time.LocalTimeZone).ToString("HH:mm", CultureInfo.InvariantCulture);
+
+    private Words Protection => Say.Of(Files.IsEncrypted ? nameof(PageText.ProtectionDpapi) : nameof(PageText.Protection0600)).Format(Files.Directory);
+
+    private static string Duration(TimeSpan age) =>
+        age.TotalDays >= 1 ? age.ToString(@"d\.hh\:mm", CultureInfo.InvariantCulture) : age.ToString(@"hh\:mm", CultureInfo.InvariantCulture);
+}

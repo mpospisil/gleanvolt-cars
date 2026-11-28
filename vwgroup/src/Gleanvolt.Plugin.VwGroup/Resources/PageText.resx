@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="MissingBrand" xml:space="preserve"><value>a brand (one of {0}) or an explicit client id</value></data>
+  <data name="UnknownBrand" xml:space="preserve"><value>a known brand — '{0}' is not one of {1}; set an explicit client id if yours is missing</value></data>
+  <data name="MissingVwId" xml:space="preserve"><value>a VW ID</value></data>
+  <data name="MissingPassword" xml:space="preserve"><value>a password</value></data>
+  <data name="ClientNeeds" xml:space="preserve"><value>The portal client needs {0}.</value></data>
+  <data name="AccountNeeds" xml:space="preserve"><value>The plugin's page still needs {0}.</value></data>
+  <data name="SignInRejected" xml:space="preserve"><value>The portal refused the sign-in: {0}. Check the password on the plugin's page — it is not retried automatically, because repeated failures put the account at risk.</value></data>
+  <data name="OwnerAction" xml:space="preserve"><value>The portal is showing something only you can deal with ({0}) — consent, terms, a one-time code or a CAPTCHA. Open it in a browser and complete it, then press Try again on the plugin's page.</value></data>
+  <data name="NoDataRequest" xml:space="preserve"><value>{0} Once it is there, press Try again on the plugin's page.</value></data>
+  <data name="CarNotFound" xml:space="preserve"><value>The portal can't find the car: {0}. Check the VIN on the plugin's page and save the account.</value></data>
+  <data name="Detail" xml:space="preserve"><value>{0}</value></data>
+  <data name="NoData" xml:space="preserve"><value>Signed in, but {0}.</value></data>
+  <data name="Unusable" xml:space="preserve"><value>A delivery arrived but could not be read: {0}. The last good reading still applies and is getting older.</value></data>
+  <data name="NoReading" xml:space="preserve"><value>The last read did not produce a reading: {0}.</value></data>
+  <data name="AccountHeading" xml:space="preserve"><value>The portal account</value></data>
+  <data name="Intro" xml:space="preserve"><value>The EU Data Act portal, for a VW Group brand with no live feed of its own. It delivers data in batches, so expect the car's state of charge to be hours old, and no plug state at all. Before it delivers anything, the portal needs a continuous data request, which only you can create, in a browser: see the plugin's README.</value></data>
+  <data name="VwId" xml:space="preserve"><value>VW ID (e-mail)</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="PasswordKept" xml:space="preserve"><value>A password is saved. Leave the field empty to keep it.</value></data>
+  <data name="Brand" xml:space="preserve"><value>Brand</value></data>
+  <data name="Vin" xml:space="preserve"><value>VIN</value></data>
+  <data name="VinHint" xml:space="preserve"><value>17 characters. Needed only when the account sees more than one car.</value></data>
+  <data name="SignInIdChanged" xml:space="preserve"><value>The brand's sign-in id has changed</value></data>
+  <data name="SignInIdChangedNote" xml:space="preserve"><value>The portal's client ids are reverse-engineered, not published, so one can stop working without warning. The symptom is a sign-in that fails as if the password were wrong. An id entered here overrides the brand above.</value></data>
+  <data name="ClientId" xml:space="preserve"><value>Client id</value></data>
+  <data name="Save" xml:space="preserve"><value>Save the account</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="NotSaved" xml:space="preserve"><value>Not all of it could be saved: check that the data directory is writable.</value></data>
+  <data name="Forget" xml:space="preserve"><value>Forget the password</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="TryAgainNote" xml:space="preserve"><value>Once you have dealt with it in the portal, Try again signs in and reads once more.</value></data>
+  <data name="SessionAge" xml:space="preserve"><value>The portal session has lasted {0} (sign-ins since start: {1}).</value></data>
+  <data name="NoSession" xml:space="preserve"><value>No portal session yet: the first read signs in.</value></data>
+  <data name="KeptAs" xml:space="preserve"><value>Kept as {0}. Never logged and never shown back.</value></data>
+  <data name="Protection0600" xml:space="preserve"><value>a file in {0}, readable only by the plugin's user (0600)</value></data>
+  <data name="ProtectionDpapi" xml:space="preserve"><value>a file in {0}, encrypted for this Windows user (DPAPI)</value></data>
+  <data name="CheckHeading" xml:space="preserve"><value>Check now</value></data>
+  <data name="CheckNote" xml:space="preserve"><value>Check now signs in once with a fresh session and reads what the portal delivered. It leaves the feed's own session and its schedule alone, so it works while the feed is waiting for you.</value></data>
+  <data name="CheckNow" xml:space="preserve"><value>Check now</value></data>
+  <data name="Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="CheckAnswered" xml:space="preserve"><value>The portal answered; the car reported at {0}.</value></data>
+  <data name="CheckFailed" xml:space="preserve"><value>The check produced no reading: {0}</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="DiagnosticsIntro" xml:space="preserve"><value>What the portal delivered and how much of it this plugin understands. This answers "why is that field a dash": open it when a figure is missing; otherwise you can ignore it.</value></data>
+  <data name="TheDelivery" xml:space="preserve"><value>The delivery</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Vehicle</value></data>
+  <data name="Snapshots" xml:space="preserve"><value>Snapshots</value></data>
+  <data name="TargetSoc" xml:space="preserve"><value>Target SOC</value></data>
+  <data name="Odometer" xml:space="preserve"><value>Odometer</value></data>
+  <data name="OdometerNote" xml:space="preserve"><value>The odometer and the target SOC are delivered, but Gleanvolt doesn't use them (gleanvolt#101).</value></data>
+  <data name="FieldsRecognised_One" xml:space="preserve"><value>{0} field this plugin recognised</value></data>
+  <data name="FieldsRecognised_Few" xml:space="preserve"><value>{0} fields this plugin recognised</value></data>
+  <data name="FieldsRecognised_Other" xml:space="preserve"><value>{0} fields this plugin recognised</value></data>
+  <data name="FieldMoments" xml:space="preserve"><value>Each with the time the car reported it. A read merges several deliveries, so two figures here can be hours apart — without the times, a coarse reading and a stale one are easy to confuse.</value></data>
+  <data name="Empty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="NothingInVocabulary" xml:space="preserve"><value>None of the fields in the bundle is in the vocabulary, so these are names to add, not a car reporting empty values.</value></data>
+  <data name="NeverBecameReading" xml:space="preserve"><value>What the bundle held that was not turned into a reading</value></data>
+  <data name="FieldsUnread_One" xml:space="preserve"><value>{0} field nothing here reads</value></data>
+  <data name="FieldsUnread_Few" xml:space="preserve"><value>{0} fields nothing here reads</value></data>
+  <data name="FieldsUnread_Other" xml:space="preserve"><value>{0} fields nothing here reads</value></data>
+  <data name="UnmappedNote" xml:space="preserve"><value>If a value is missing, its real name is probably in this list. The portal's vocabulary was written from VW's data dictionary, not from your car, so this is expected on a first run and is not a fault. The fix is to add the right names to VwGroupFieldNames; pasting this list into an issue is enough for someone else to do it.</value></data>
+  <data name="AllRecognised" xml:space="preserve"><value>Every field in the bundle was recognised.</value></data>
+</root>

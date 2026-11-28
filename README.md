@@ -13,10 +13,8 @@ set in kWh.
 |---|---|---|---|---|
 | [Volkswagen](volkswagen/README.md) | Volkswagen ID. cars, with a VW ID account | volkswagen.de | `ghcr.io/mpospisil/gleanvolt-plugin-volkswagen` | 8095 |
 | [MyŠkoda](skoda/README.md) | Škoda, with an API key from the MySkoda app | the MyŠkoda Public API | `ghcr.io/mpospisil/gleanvolt-plugin-skoda` | 8101 |
+| [VW Group Data Act](vwgroup/README.md) | any VW Group brand (Cupra, Audi, SEAT, …), with its brand account | the EU Data Act portal | `ghcr.io/mpospisil/gleanvolt-plugin-vwgroup` | 8102 |
 | [Sample](sample/README.md) | a simulated car, the template for a new one | — | not released | 8103 |
-
-The VW Group Data Act portal (Cupra and other Group brands) comes next
-([gleanvolt#475](https://github.com/mpospisil/gleanvolt/issues/475)).
 
 Each released plugin runs from its image (`linux/amd64`, `linux/arm64`) or from a self-contained zip (`win-x64`,
 `linux-x64`, `linux-arm64`), and is released on its own: a tag `<name>-v<version>`, such as `volkswagen-v1.0.0`.

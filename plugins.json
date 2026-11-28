@@ -1,4 +1,5 @@
 [
   { "name": "volkswagen", "project": "Volkswagen", "section": "Volkswagen", "port": 8095 },
-  { "name": "skoda",      "project": "Skoda",      "section": "Skoda",      "port": 8101 }
+  { "name": "skoda",      "project": "Skoda",      "section": "Skoda",      "port": 8101 },
+  { "name": "vwgroup",    "project": "VwGroup",    "section": "VwGroup",    "port": 8102 }
 ]
