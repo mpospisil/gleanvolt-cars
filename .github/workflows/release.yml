@@ -1,16 +1,22 @@
 name: Release
 
-# One plugin, from a tag of its own: volkswagen-v1.0.0. A car fix ships without a Gleanvolt release, and one plugin's
-# release ships nothing of the others. Only the plugins in plugins.json are released; the sample is not.
-#
-#   test      the plugin's own solution (<name>/Gleanvolt.Plugin.<Project>.slnx), before anything gets a version number
-#   image     ghcr.io/<owner>/gleanvolt-plugin-<name>:<version> and :latest, linux/amd64 + linux/arm64
-#   zips      self-contained, so nothing needs .NET installed: win-x64, linux-x64, linux-arm64
-#   release   the GitHub Release with the zips and their SHA256SUMS
+# One plugin, from a tag of its own: volkswagen-v1.0.0. The build, the image,
+# the zips, the .debs and the Release are the shared workflow in mpospisil/gleanvolt-plugin-release; this file only
+# says which plugin the tag names. A dispatch with dry-run builds and checks everything and publishes nothing.
 
 on:
   push:
     tags: ['*-v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The plugin tag to build, e.g. solax-v1.0.1.'
+        type: string
+        required: true
+      dry-run:
+        description: 'Build and check everything, publish nothing.'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -23,22 +29,24 @@ jobs:
       project: ${{ steps.plugin.outputs.project }}
       section: ${{ steps.plugin.outputs.section }}
       port: ${{ steps.plugin.outputs.port }}
+      kind: ${{ steps.plugin.outputs.kind }}
       version: ${{ steps.plugin.outputs.version }}
     steps:
       - uses: actions/checkout@v4
       - name: Which plugin and which version
         id: plugin
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          tag="${GITHUB_REF_NAME}"
-          name="${tag%%-v*}"
-          version="${tag#*-v}"
+          name="${TAG%%-v*}"
+          version="${TAG#*-v}"
           row=$(jq -c --arg name "$name" '.[] | select(.name == $name)' plugins.json)
           if [ -z "$row" ]; then
-            echo "::error::$tag names no plugin in plugins.json"
+            echo "::error::$TAG names no plugin in plugins.json"
             exit 1
           fi
           if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
-            echo "::error::$tag has no version after -v"
+            echo "::error::$TAG has no version after -v"
             exit 1
           fi
           {
@@ -47,101 +55,26 @@ jobs:
             echo "project=$(jq -r .project <<< "$row")"
             echo "section=$(jq -r .section <<< "$row")"
             echo "port=$(jq -r .port <<< "$row")"
+            echo "kind=$(jq -r .kind <<< "$row")"
           } >> "$GITHUB_OUTPUT"
 
-  test:
-    needs: plugin
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
-      - run: dotnet test "${{ needs.plugin.outputs.name }}/Gleanvolt.Plugin.${{ needs.plugin.outputs.project }}.slnx" -c Release
-
-  image:
-    needs: [plugin, test]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-qemu-action@v3
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: docker/Dockerfile
-          platforms: linux/amd64,linux/arm64
-          push: true
-          build-args: |
-            PLUGIN=${{ needs.plugin.outputs.project }}
-            SECTION=${{ needs.plugin.outputs.section }}
-            PORT=${{ needs.plugin.outputs.port }}
-            VERSION=${{ needs.plugin.outputs.version }}
-            SOURCE_REVISION=${{ github.sha }}
-          tags: |
-            ghcr.io/${{ github.repository_owner }}/gleanvolt-plugin-${{ needs.plugin.outputs.name }}:${{ needs.plugin.outputs.version }}
-            ghcr.io/${{ github.repository_owner }}/gleanvolt-plugin-${{ needs.plugin.outputs.name }}:latest
-          cache-from: type=gha,scope=${{ needs.plugin.outputs.name }}
-          cache-to: type=gha,mode=max,scope=${{ needs.plugin.outputs.name }}
-
-  zips:
-    needs: [plugin, test]
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        rid: [win-x64, linux-x64, linux-arm64]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
-      - name: Publish
-        env:
-          PROJECT: ${{ needs.plugin.outputs.project }}
-          NAME: ${{ needs.plugin.outputs.name }}
-          VERSION: ${{ needs.plugin.outputs.version }}
-        run: |
-          out="artifacts/out/gleanvolt-plugin-${NAME}-${VERSION}-${{ matrix.rid }}"
-          dotnet publish "${NAME}/src/Gleanvolt.Plugin.${PROJECT}/Gleanvolt.Plugin.${PROJECT}.csproj" \
-            -c Release -r ${{ matrix.rid }} --self-contained true \
-            -p:Version="${VERSION}" -p:SourceRevisionId="${GITHUB_SHA}" -o "$out"
-          cp LICENSE THIRD-PARTY-NOTICES.md "${NAME}/README.md" "$out/"
-          (cd artifacts/out && zip -qr "$(basename "$out").zip" "$(basename "$out")")
-      - uses: actions/upload-artifact@v4
-        with:
-          name: zip-${{ matrix.rid }}
-          path: artifacts/out/*.zip
-
   release:
-    needs: [plugin, image, zips]
-    runs-on: ubuntu-latest
+    needs: plugin
     permissions:
       contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: zip-*
-          merge-multiple: true
-          path: dist
-      - name: Create the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NAME: ${{ needs.plugin.outputs.name }}
-          VERSION: ${{ needs.plugin.outputs.version }}
-        run: |
-          cd dist
-          sha256sum *.zip > SHA256SUMS
-          flags=""
-          [[ "$VERSION" == *-* ]] && flags="--prerelease"
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" $flags \
-            --title "gleanvolt-plugin-${NAME} ${VERSION}" \
-            --notes "The ${NAME} car plugin, ${VERSION}. Image: \`ghcr.io/${GITHUB_REPOSITORY_OWNER}/gleanvolt-plugin-${NAME}:${VERSION}\`. How to run it: ${NAME}/README.md, also inside each zip." \
-            *.zip SHA256SUMS
+      packages: write
+      id-token: write
+      attestations: write
+    uses: mpospisil/gleanvolt-plugin-release/.github/workflows/release.yml@v1
+    with:
+      name: ${{ needs.plugin.outputs.name }}
+      project: ${{ needs.plugin.outputs.project }}
+      section: ${{ needs.plugin.outputs.section }}
+      port: ${{ fromJSON(needs.plugin.outputs.port) }}
+      kind: ${{ needs.plugin.outputs.kind }}
+      version: ${{ needs.plugin.outputs.version }}
+      dry-run: ${{ inputs.dry-run || false }}
+      # A tag push builds the pushed tag (empty keeps the default), a real dispatch builds the tag it names, and a dry
+      # run builds the branch it was started on: the tag only names the plugin and version, so it need not exist.
+      source-ref: ${{ !inputs.dry-run && inputs.tag || '' }}
+    secrets: inherit
