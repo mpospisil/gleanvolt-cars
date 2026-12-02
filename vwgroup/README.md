@@ -63,7 +63,36 @@ docker run -d --name gleanvolt-plugin-vwgroup --restart unless-stopped \
   ghcr.io/mpospisil/gleanvolt-plugin-vwgroup:latest
 ```
 
-Or unpack a zip (`win-x64`, `linux-x64`, `linux-arm64`) and run `Gleanvolt.Plugin.VwGroup`.
+**Debian, Ubuntu, Raspberry Pi OS (.deb):**
+
+```sh
+curl -fsSL https://github.com/mpospisil/gleanvolt-plugin-release/releases/latest/download/install.sh | sudo sh -s vwgroup
+```
+
+This installs the newest `gleanvolt-plugin-vwgroup` package and starts its systemd service at once (amd64 and arm64). Run
+it again to upgrade. Without the one-liner, download `gleanvolt-plugin-vwgroup_<version>_arm64.deb` (or `amd64`) from the
+[releases](https://github.com/mpospisil/gleanvolt-cars/releases) and run `sudo apt install ./gleanvolt-plugin-vwgroup_<version>_arm64.deb`.
+
+The page is on port 8102. The service then waits to be accepted under Gleanvolt's **Settings → Plugins**.
+Settings are in `/etc/gleanvolt-plugin-vwgroup/plugin.env`; the detected page address is in `page-url.env` beside it, and
+`plugin.env` overrides it. The account is entered on the plugin's own page, never in `plugin.env`. Data is in `/var/lib/gleanvolt-plugin-vwgroup`. Check it with
+`systemctl status gleanvolt-plugin-vwgroup` and `journalctl -u gleanvolt-plugin-vwgroup`.
+
+Only one car plugin is installed at a time: installing another replaces it, and `install.sh` refuses while a Docker
+copy of a car plugin is running.
+
+**Windows (winget):**
+
+```sh
+winget install MartinPospisil.Gleanvolt.Plugin.VwGroup
+```
+
+Then run `gleanvolt-plugin-vwgroup` in a terminal. It stops when the window closes. It keeps its settings in a `data`
+folder in the directory it is started from, so start it from the same folder each time, or pass
+`--DataDirectory=<path>`. winget has it once the plugin's first submission is accepted; until then use the zip. Only one car plugin runs at a time.
+
+**From a zip** (`win-x64`, `linux-x64`, `linux-arm64`): unpack it (one folder named for the platform, such as
+`linux-arm64/`) and run `Gleanvolt.Plugin.VwGroup` from inside it.
 
 Then, on its page in Gleanvolt's **Car** page, enter your VW ID, the password and the brand, and the VIN if the account
 sees more than one car, and press **Save the account**. **Check now** proves the account and shows what the portal
