@@ -12,9 +12,11 @@
     <!--
       The Gleanvolt SDK every plugin is built on, from nuget.org. 1.3.3-preview.6 (gleanvolt's main at c2e9d59) is the
       first with Gleanvolt.Cars.Hosting, the car layer, on the shared Gleanvolt.Plugins.Hosting. Whether a plugin works
-      with a Gleanvolt is decided by the vehicle contract's major, not by this. Move to the release that follows it.
+      with a Gleanvolt is decided by the vehicle contract's major, not by this. preview.9 (gleanvolt's main at f15cb2a9):
+      a single-file plugin runs from its install directory through WinGet's Links\ shim (#498). Move to the release
+      that follows it.
     -->
-    <GleanvoltSdkVersion>1.3.3-preview.6</GleanvoltSdkVersion>
+    <GleanvoltSdkVersion>1.3.3-preview.9</GleanvoltSdkVersion>
 
     <!-- A plugin's own version: 0.0.0-dev in a plain build; the release workflow passes the tag's. -->
     <Version Condition="'$(Version)' == ''">0.0.0-dev</Version>
