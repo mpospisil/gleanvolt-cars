@@ -164,9 +164,20 @@ public sealed class CheckNowTests
 
         public T Get<T>() where T : notnull => App.Services.GetRequiredService<T>();
 
-        public Task<string> PageAsync() =>
-            Client.GetStringAsync("/?" + ProviderPage.TicketParameter + "="
+        // As a browser opens it: the ticket buys a cookie and a redirect to the clean address (gleanvolt#492, #493),
+        // which the cookie then opens. The test client follows neither by itself.
+        public async Task<string> PageAsync()
+        {
+            using var sent = await Client.GetAsync("/?" + ProviderPage.TicketParameter + "="
                 + Uri.EscapeDataString(ProviderPage.CreateTicket("gvp_paired", VwGroupPlugin.Info.ProviderId, DateTimeOffset.UtcNow.AddMinutes(2))));
+            Assert.Equal(HttpStatusCode.Redirect, sent.StatusCode);
+
+            using var clean = new HttpRequestMessage(HttpMethod.Get, sent.Headers.Location);
+            clean.Headers.Add("Cookie", sent.Headers.GetValues("Set-Cookie").Select(cookie => cookie.Split(';')[0]));
+            using var page = await Client.SendAsync(clean);
+            page.EnsureSuccessStatusCode();
+            return await page.Content.ReadAsStringAsync();
+        }
 
         public async ValueTask DisposeAsync()
         {
