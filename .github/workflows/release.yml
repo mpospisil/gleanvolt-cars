@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'The plugin tag to build, e.g. solax-v1.0.1.'
+        description: 'The plugin tag to build, e.g. volkswagen-v1.0.2.'
         type: string
         required: true
       dry-run:

@@ -84,7 +84,8 @@ gh workflow run release.yml -f tag=<name>-v<version> -f dry-run=true
 ```
 
 A dry run builds the branch it is dispatched on; the tag only names the plugin and version, so it need not exist yet.
-A dispatch without `dry-run` rebuilds the existing tag.
+A dispatch without `dry-run` rebuilds the tag only when its run failed before the Release existed; otherwise delete
+the Release (not the tag) first, then re-run.
 
 The secrets are `RELEASE_TAG_TOKEN` and `WINGET_TOKEN`. A plugin goes on winget once its first manual submission is
 merged and `"winget": true` is set in its row of `plugins.json`.

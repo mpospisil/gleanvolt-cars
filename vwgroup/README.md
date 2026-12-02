@@ -75,7 +75,7 @@ it again to upgrade. Without the one-liner, download `gleanvolt-plugin-vwgroup_<
 
 The page is on port 8102. The service then waits to be accepted under Gleanvolt's **Settings → Plugins**.
 Settings are in `/etc/gleanvolt-plugin-vwgroup/plugin.env`; the detected page address is in `page-url.env` beside it, and
-`plugin.env` overrides it. The account is entered on the plugin's own page, never in `plugin.env`. Data is in `/var/lib/gleanvolt-plugin-vwgroup`. Check it with
+`plugin.env` overrides it. The account is entered on the plugin's own page, not in `plugin.env`. Data is in `/var/lib/gleanvolt-plugin-vwgroup`. Check it with
 `systemctl status gleanvolt-plugin-vwgroup` and `journalctl -u gleanvolt-plugin-vwgroup`.
 
 Only one car plugin is installed at a time: installing another replaces it, and `install.sh` refuses while a Docker
