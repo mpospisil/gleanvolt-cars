@@ -19,7 +19,7 @@ set in kWh.
 Each released plugin is released on its own, by a tag `<name>-v<version>` such as `volkswagen-v1.0.0`, through
 [gleanvolt-plugin-release](https://github.com/mpospisil/gleanvolt-plugin-release), as an image (`linux/amd64`,
 `linux/arm64`), a `.deb` (amd64, arm64), a winget package and a self-contained zip (`win-x64`, `linux-x64`,
-`linux-arm64`). Each folder's README says how to run it. Gleanvolt 1.3.3 or later for pairing.
+`linux-arm64`). Each folder's README says how to run it. Gleanvolt 1.4.0 or later for pairing.
 
 ## Layout: a solution per car
 
