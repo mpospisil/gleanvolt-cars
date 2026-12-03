@@ -53,7 +53,7 @@ what to do when it doesn't work.
 
 ## Run it
 
-Gleanvolt 1.3.3 or later. Started, it looks for Gleanvolt on the network and asks to be accepted: accept it in
+Gleanvolt 1.4.0 or later. Started, it looks for Gleanvolt on the network and asks to be accepted: accept it in
 Gleanvolt under **Settings → Plugins**.
 
 ```sh

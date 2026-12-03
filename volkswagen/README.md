@@ -29,7 +29,7 @@ account: VW ID, password and VIN. The password is never shown back.
 
 ## Run it
 
-Gleanvolt 1.3.3 or later. The plugin needs no token and no address: started, it looks for Gleanvolt on the network and
+Gleanvolt 1.4.0 or later. The plugin needs no token and no address: started, it looks for Gleanvolt on the network and
 asks to be accepted. Accept it in Gleanvolt under **Settings → Plugins**, after checking that the code there matches the
 one on the plugin's page.
 
