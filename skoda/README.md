@@ -61,7 +61,8 @@ it again to upgrade. Without the one-liner, download `gleanvolt-plugin-skoda_<ve
 The page is on port 8101. The service then waits to be accepted under Gleanvolt's **Settings → Plugins**.
 Settings are in `/etc/gleanvolt-plugin-skoda/plugin.env`; the detected page address is in `page-url.env` beside it, and
 `plugin.env` overrides it. The API key is pasted on the plugin's own page, not in `plugin.env`. Data is in `/var/lib/gleanvolt-plugin-skoda`. Check it with
-`systemctl status gleanvolt-plugin-skoda` and `journalctl -u gleanvolt-plugin-skoda`.
+`systemctl status gleanvolt-plugin-skoda` and `journalctl -u gleanvolt-plugin-skoda`. The page's own requests aren't logged; to log them too, add
+`Logging__LogLevel__Microsoft=Information` to `plugin.env` and restart the service.
 
 Only one car plugin is installed at a time: installing another replaces it, and `install.sh` refuses while a Docker
 copy of a car plugin is running.

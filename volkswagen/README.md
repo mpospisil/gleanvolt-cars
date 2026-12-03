@@ -55,7 +55,8 @@ it again to upgrade. Without the one-liner, download `gleanvolt-plugin-volkswage
 The page is on port 8095. The service then waits to be accepted under Gleanvolt's **Settings → Plugins**.
 Settings are in `/etc/gleanvolt-plugin-volkswagen/plugin.env`; the detected page address is in `page-url.env` beside it, and
 `plugin.env` overrides it. The account is entered on the plugin's own page, not in `plugin.env`. Data is in `/var/lib/gleanvolt-plugin-volkswagen`. Check it with
-`systemctl status gleanvolt-plugin-volkswagen` and `journalctl -u gleanvolt-plugin-volkswagen`.
+`systemctl status gleanvolt-plugin-volkswagen` and `journalctl -u gleanvolt-plugin-volkswagen`. The page's own requests aren't logged; to log them too, add
+`Logging__LogLevel__Microsoft=Information` to `plugin.env` and restart the service.
 
 Only one car plugin is installed at a time: installing another replaces it, and `install.sh` refuses while a Docker
 copy of a car plugin is running.
