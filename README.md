@@ -1,20 +1,54 @@
 # Gleanvolt car plugins
 
-The car plugins for [Gleanvolt](https://github.com/mpospisil/gleanvolt), the solar EV-charging controller. A car
-plugin is a small program for one car maker's service. It reads the car's state of charge, whether it is plugged in
-and whether it is charging, so that a charge target can be set in percent. It has its own page for the account and the
-sign-in, and it connects to Gleanvolt and asks to be paired. Gleanvolt plans the charge; the plugin only reads the car.
-A car fix ships here, without a Gleanvolt release.
+[Gleanvolt](https://github.com/mpospisil/gleanvolt) charges an electric car from your own solar power. It charges any
+car with a Type 2 socket without knowing anything about it. A **car plugin** adds the car's own battery level: a small
+program for one car maker's service, which reads the state of charge, whether the car is plugged in and whether it is
+charging. Then a target can be set in percent ("80% by seven"), not only in kWh. Gleanvolt plans the charge; the plugin
+only reads the car. A car fix ships here without a Gleanvolt release.
 
-Without a car plugin Gleanvolt still charges ("Another manufacturer — charge only" on its Car page): targets are then
-set in kWh.
+## The plugins
 
-| Plugin | Cars | Over | Image | Page |
-|---|---|---|---|---|
-| [Volkswagen](volkswagen/README.md) | Volkswagen ID. cars, with a VW ID account | volkswagen.de | `ghcr.io/mpospisil/gleanvolt-plugin-volkswagen` | 8095 |
-| [MyŠkoda](skoda/README.md) | Škoda, with an API key from the MySkoda app | the MyŠkoda Public API | `ghcr.io/mpospisil/gleanvolt-plugin-skoda` | 8101 |
-| [VW Group Data Act](vwgroup/README.md) | any VW Group brand (Cupra, Audi, SEAT, …), with its brand account | the EU Data Act portal | `ghcr.io/mpospisil/gleanvolt-plugin-vwgroup` | 8102 |
-| [Sample](sample/README.md) | a simulated car, the template for a new one | — | not released | 8103 |
+Each plugin's README is its setup page: the account it needs, how to sign in, and how to start the plugin.
+
+| Plugin | Cars | How fresh | Status |
+|---|---|---|---|
+| [MyŠkoda](skoda/README.md) | Škoda, with an API key from the MySkoda app | 5–15 minutes | Expected, not yet run on a car |
+| [Volkswagen](volkswagen/README.md) | Volkswagen ID. cars, with a VW ID account | About 20 seconds, with the plug state | **Verified** on an ID.4 |
+| [VW Group Data Act](vwgroup/README.md) | Any VW Group brand (Audi, Bentley, Cupra, SEAT, Škoda, Volkswagen), through the EU Data Act portal | Hours behind the car; no plug state | Expected: verified on an ID.4 as Gleanvolt's built-in feed, the plugin not yet run on a car |
+
+For a Volkswagen, take the Volkswagen plugin; for a Škoda, MyŠkoda; for the other brands, the Data Act plugin. One
+car plugin reads the car at a time. Without one, Gleanvolt still charges, with targets in kWh ("Another manufacturer —
+charge only" on its Car page).
+
+## Plugins by other authors
+
+| Plugin | Cars | Repository |
+|---|---|---|
+
+None yet. Wrote one in your own repository? [Open an issue](https://github.com/mpospisil/gleanvolt-cars/issues) to
+have it listed here.
+
+## Your car isn't here?
+
+You can add it: anything that can read your car (the maker's API, an OBD dongle, Bluetooth, another app) can be a
+plugin. Start from the [sample](sample/README.md), a simulated car made to be copied. An AI agent such as Claude Code
+can do that work with you; a skill for cars is coming, like the one for inverters.
+[Add your own device](https://mpospisil.github.io/gleanvolt/latest/en/devices/add-your-own/) in Gleanvolt's manual has
+the steps. Then hand it in as a pull request here: it is reviewed and released with the others.
+
+A plugin kept here should read the car through an interface the maker documents for owners, so it doesn't break
+overnight. By late 2025, **BMW and MINI's CarData** (an API and a live stream, free) was the best candidate for the next
+one; Tesla's Fleet API may do but wakes the car. Hyundai, Kia, Stellantis, Renault, Porsche, Volvo and Mazda offered
+no continuous feed yet. Their cars still charge; a plugin in your own repository can read them anyway.
+
+## Images and pages
+
+| Plugin | Over | Image | Page |
+|---|---|---|---|
+| skoda | the MyŠkoda Public API | `ghcr.io/mpospisil/gleanvolt-plugin-skoda` | 8101 |
+| volkswagen | volkswagen.de | `ghcr.io/mpospisil/gleanvolt-plugin-volkswagen` | 8095 |
+| vwgroup | the EU Data Act portal | `ghcr.io/mpospisil/gleanvolt-plugin-vwgroup` | 8102 |
+| sample | — | not released | 8103 |
 
 Each released plugin is released on its own, by a tag `<name>-v<version>` such as `volkswagen-v1.0.0`, through
 [gleanvolt-plugin-release](https://github.com/mpospisil/gleanvolt-plugin-release), as an image (`linux/amd64`,

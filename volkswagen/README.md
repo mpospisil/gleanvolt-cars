@@ -11,6 +11,11 @@ car layer every car plugin shares (gleanvolt#474). A Czech VW ID account works a
 > **One feed at a time.** Run it with **A plugin** chosen under *What reads this car* on Gleanvolt's Car page. Gleanvolt
 > then doesn't start its own volkswagen.de feed, so the two never use the VW account at the same time.
 
+**Not the app API VW closed.** In May 2026 VW shut third-party access to its app interface for the ID. family, which
+broke most third-party VW tools. This plugin uses the website's own sign-in instead. That is still undocumented, so VW
+can change it without notice; then the [VW Group Data Act plugin](../vwgroup/README.md) is the fallback, and
+charging itself is not affected.
+
 ## What it does
 
 - **Reads the car** from volkswagen.de's `charging/status`: once at start, every 5 minutes while Gleanvolt has a
