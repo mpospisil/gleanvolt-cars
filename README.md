@@ -85,7 +85,7 @@ You don't need this repository to support another car. Start a repository with a
 A plugin is a `PluginCar` with one method, the read from the car's maker, a page in the shared `CarFrame`, and a
 `Program.cs` that names it. Gleanvolt takes any car plugin the owner accepts, or one given its token by hand; the owner
 runs it. The contract is in Gleanvolt's
-[docs/PROVIDERS.md](https://github.com/mpospisil/gleanvolt/blob/main/docs/PROVIDERS.md#the-vehicle-kind). A car worth
+[Writing a plugin](https://github.com/mpospisil/gleanvolt/blob/main/docs/WRITING_A_PLUGIN.md#the-vehicle-kind). A car worth
 having here is welcome as a pull request.
 
 ## Building
